@@ -61,7 +61,7 @@
     "hooks:pre-commit": "node cli/dev/hooks/run.mjs pre-commit",
     "hooks:pre-push": "node cli/dev/hooks/run.mjs pre-push",
     "hooks:guard": "node cli/dev/hooks/guard-cli.mjs",
-    "verify:foundation": "bun run workflow:check && bun run testability:check && bun run audit:rules && bun run contracts:verify && bun run typecheck && bun run test && bun run build",
+    "verify:foundation": "bun run workflow:check && bun run testability:check && bun run audit:rules && bun run --filter \"@moon/*\" build && bun run contracts:verify && bun run typecheck && bun run test && bun run build",
     "runtime:evidence": "node scripts/runtime-evidence.mjs",
     "deploy:docker": "node scripts/deploy-docker.mjs",
     "deploy:docker:build": "node scripts/deploy-docker.mjs --build-only",
