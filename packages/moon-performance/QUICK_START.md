@@ -6,7 +6,7 @@ Get started with performance monitoring in 5 minutes.
 
 ```bash
 cd packages/moon-performance
-pnpm run build
+bun run run build
 ```
 
 ## 🔌 Step 2: Register Addon
@@ -102,10 +102,10 @@ Verify the build and integration:
 
 ```bash
 # Build the performance package
-pnpm --filter @moon/performance build
+bun run --filter @moon/performance build
 
 # Run repository tests
-pnpm test
+bun run test
 ```
 
 ## 🎯 Common Use Cases
@@ -218,7 +218,7 @@ Tracking is async and fails silently to avoid blocking your app. For high-traffi
 Make sure you've built the package:
 
 ```bash
-pnpm run build --filter @moon/performance
+bun run run build --filter @moon/performance
 ```
 
 ## 💡 Tips

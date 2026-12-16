@@ -127,8 +127,8 @@ ENABLE_TELEMETRY=true        -> SDK initializes and shuts down cleanly
 The full repository gates remain:
 
 ```bash
-pnpm lint
-pnpm typecheck
-pnpm test
-pnpm build
+bun run lint
+bun run typecheck
+bun run test
+bun run build
 ```

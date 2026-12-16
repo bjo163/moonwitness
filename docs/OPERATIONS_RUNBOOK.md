@@ -63,10 +63,10 @@ For PM2 deployments, `DATABASE_URL` and `JWT_SECRET` must already be exported in
 The deploy runner already executes the critical gates. For manual diagnosis:
 
 ```bash
-pnpm release:check
-pnpm certify:knowledge
-pnpm audit:ci
-pnpm turbo build
+bun run release:check
+bun run certify:knowledge
+bun run audit:ci
+bun run turbo build
 node cli/mw.mjs prod-check
 ```
 
@@ -75,8 +75,8 @@ node cli/mw.mjs prod-check
 Canonical commands:
 
 ```bash
-pnpm --filter=api db:install
-pnpm --filter=api db:verify
+bun run --filter api db:install
+bun run --filter api db:verify
 ```
 
 Production application startup is not a substitute for migrations. A deployment that cannot complete `db:install` and `db:verify` must stop before API/portal promotion.

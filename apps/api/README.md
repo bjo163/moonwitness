@@ -19,13 +19,13 @@ The primary backend engine and real-time telemetry service for MoonWitness OS, p
 
 ```bash
 # Start API Service on Port 4000 with hot reload
-pnpm --filter api dev
+bun run --filter api dev
 
 # Full database setup: migrations + canonical seed + demo data
-pnpm db:install
+bun run db:install
 
 # Verify migrations and seed integrity
-pnpm db:verify
+bun run db:verify
 ```
 
 ---
@@ -43,5 +43,5 @@ pnpm db:verify
 
 ## 🧪 Verification
 ```bash
-pnpm --filter api typecheck
+bun run --filter api typecheck
 ```

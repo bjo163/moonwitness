@@ -3,7 +3,7 @@ import type { Ctx } from './env.js'
 import type { Vertex } from './base.js'
 
 export type PermissionOperation = 'permRead' | 'permWrite' | 'permCreate' | 'permUnlink'
-export type AuthSecurityScope = 'login' | 'register' | 'password-recovery'
+export type AuthSecurityScope = 'login' | 'register' | 'password-recovery' | 'mfa'
 export type AuthorizationErrorCode =
   | 'AUTH_REQUIRED'
   | 'ACCESS_DENIED'
@@ -22,6 +22,10 @@ const AUTH_SCOPE_RULES: Record<AuthSecurityScope, Partial<Record<string, Permiss
     'vx.node': ['permRead'],
   },
   'password-recovery': {
+    'vx.user': ['permRead', 'permWrite'],
+    'vx.auth.challenge': ['permRead', 'permCreate', 'permWrite'],
+  },
+  mfa: {
     'vx.user': ['permRead', 'permWrite'],
     'vx.auth.challenge': ['permRead', 'permCreate', 'permWrite'],
   },
@@ -66,7 +70,12 @@ export function authSecurityContext(scope: AuthSecurityScope): Record<string, un
 
 function getAuthSecurityScope(env: Ctx): AuthSecurityScope | undefined {
   const scope = env.context?.[AUTH_SCOPE_CONTEXT_KEY]
-  if (scope === 'login' || scope === 'register' || scope === 'password-recovery') {
+  if (
+    scope === 'login' ||
+    scope === 'register' ||
+    scope === 'password-recovery' ||
+    scope === 'mfa'
+  ) {
     return scope
   }
   return undefined

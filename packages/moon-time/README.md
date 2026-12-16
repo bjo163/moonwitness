@@ -56,5 +56,5 @@ const isSacred = isSacredMonth(11) // Dzulhijjah => true
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @moon/time typecheck
+bun run --filter @moon/time typecheck
 ```

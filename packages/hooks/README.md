@@ -74,5 +74,5 @@ export function HadithCatalog() {
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @workspace/hooks typecheck
+bun run --filter @workspace/hooks typecheck
 ```

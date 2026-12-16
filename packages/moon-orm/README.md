@@ -34,7 +34,7 @@
 ## Installation
 
 ```bash
-pnpm add @moon/orm knex pg
+bun add @moon/orm knex pg
 ```
 
 ---
@@ -117,5 +117,5 @@ const results = await Document.fetch(Document, env, [['charCount', '>', 10]])
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @moon/orm test
+bun run --filter @moon/orm test
 ```

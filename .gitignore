@@ -86,3 +86,8 @@ odoo19/screenshots/
 .audit-output.txt
 .audit-worktree-baseline.txt
 JUST-PROMT-DONT-READ/
+
+# Playwright run artifacts
+test-results/
+playwright-report/
+blob-report/

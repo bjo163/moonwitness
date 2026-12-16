@@ -56,6 +56,6 @@ This package exports declarative view manifests for the **Cosmic Matrix Engine**
 ## 🧪 Verification
 
 ```bash
-pnpm --filter @moon/cron typecheck
-pnpm --filter @moon/cron build
+bun run --filter @moon/cron typecheck
+bun run --filter @moon/cron build
 ```

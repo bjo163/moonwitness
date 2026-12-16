@@ -51,7 +51,7 @@ console.log(`Total Fitrah Rice: ${fitrah.totalKg} kg`)
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @moon/account test
+bun run --filter @moon/account test
 ```
 
 ## ??? View Configuration

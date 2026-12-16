@@ -4,10 +4,10 @@
 
 - `node scripts/audit-rules.mjs`: source governance, shared theme tokens,
   light/dark contrast, and the migrated public research UI.
-- `pnpm audit:rules`: canonical wrapper, including collector integrity and
+- `bun run audit:rules`: canonical wrapper, including collector integrity and
   supplemental SQL/localhost checks. Tracked debt is reported explicitly.
-- `pnpm test:scripts`: all script regression tests through Vitest.
-  These tests also run with `pnpm test` and the existing CI test command.
+- `bun run test:scripts`: all script regression tests through Vitest.
+  These tests also run with `bun run test` and the existing CI test command.
 
 ## Ownership
 

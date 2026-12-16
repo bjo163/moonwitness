@@ -24,7 +24,7 @@ Performance monitoring and metrics tracking addon for Moonwitness Engine.
 ## Installation
 
 ```bash
-pnpm add @moon/performance
+bun add @moon/performance
 ```
 
 ## Models
@@ -214,7 +214,7 @@ await PxRequest.search(PxRequest, env, [['timestamp', '<', cutoff.toISOString()]
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @moon/performance typecheck
+bun run --filter @moon/performance typecheck
 ```
 
 ## ??? View Configuration

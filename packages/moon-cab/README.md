@@ -48,7 +48,7 @@ console.log("Current Matrix Target:", CAB_LEVELS_REGISTRY[4].title)
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @moon/cab test
+bun run --filter @moon/cab test
 ```
 
 ## ??? View Configuration

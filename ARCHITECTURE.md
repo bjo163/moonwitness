@@ -324,9 +324,9 @@ moonwitness/
 
 ### Universal contract flow
 1. `@moon/protocol` defines the canonical source of truth for endpoints, models, and schemas in TypeScript with Zod.
-2. `pnpm contracts:export` exports `contracts/openapi/openapi.json` from the server registry.
-3. `pnpm contracts:verify` validates that committed contracts match code with zero drift (blocking in CI and release pre-flight).
-4. `pnpm contracts:generate:python` derives strongly-typed Pydantic v2 models directly into `services/celestial-engine/src/models/contracts.py` and `services/ai-agent/src/models/contracts.py`.
+2. `bun run contracts:export` exports `contracts/openapi/openapi.json` from the server registry.
+3. `bun run contracts:verify` validates that committed contracts match code with zero drift (blocking in CI and release pre-flight).
+4. `bun run contracts:generate:python` derives strongly-typed Pydantic v2 models directly into `services/celestial-engine/src/models/contracts.py` and `services/ai-agent/src/models/contracts.py`.
 5. `apps/api` transparently proxies requests to `services/celestial-engine` and `services/ai-agent` with in-memory caching.
 6. `@moon/client` provides typed frontend methods (`fetchQiblaDirection`, `fetchHilalVisibility`, `searchSemanticPassages`) consumed by `apps/web`.
 

@@ -66,7 +66,7 @@ After adding models, run migration:
 
 ```bash
 cd apps/api
-pnpm run migrate
+bun run run migrate
 ```
 
 ### Step 4: Access Performance Data

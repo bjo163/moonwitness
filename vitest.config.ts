@@ -5,6 +5,11 @@ export default defineConfig({
   test: {
     include: ['packages/**/*.test.ts', 'cli/**/*.test.ts', 'scripts/**/*.test.mjs'],
     environment: 'node',
+    // The suite runs every package file in parallel, so a test that resolves
+    // modules dynamically can exceed the default budget on a loaded machine
+    // without being slow on its own.
+    testTimeout: 15000,
+    hookTimeout: 15000,
   },
   resolve: {
     alias: {

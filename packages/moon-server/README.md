@@ -89,12 +89,12 @@ defineProcedure({
 ## Verification
 
 ```bash
-pnpm --filter @moon/server build
-pnpm --filter @moon/server test
-pnpm lint
-pnpm typecheck
-pnpm test
-pnpm build
+bun run --filter @moon/server build
+bun run --filter @moon/server test
+bun run lint
+bun run typecheck
+bun run test
+bun run build
 ```
 
 See `docs/FASTIFY-MIGRATION.md` and `docs/OPENTELEMETRY.md` for the canonical transport and observability details.

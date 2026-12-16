@@ -45,8 +45,8 @@ Do not skip `dev` for ordinary work. The automatic pipeline handles the rest.
 Canonical production-safe commands:
 
 ```text
-pnpm db:install
-pnpm --filter=api db:verify
+bun run db:install
+bun run --filter api db:verify
 ```
 
 `db:install` applies pending migrations, validates canonical seed artifacts, loads required base data, and seeds the Witness graph core. Demo/sample data is separate and is loaded only through the explicit demo paths or flags.
@@ -68,20 +68,74 @@ The canonical workflow is:
 Foundation CI runs on pushes to `dev`, pull requests to `main`/`dev`, and manual dispatch. **Runner is hardcoded to `ubuntu-latest`** (no `CI_RUNNER` indirection).
 
 Audit implementation and test commands are documented in [scripts/README.md](scripts/README.md).
-Run `pnpm test:scripts` for focused audit regression coverage.
+Run `bun run test:scripts` for focused audit regression coverage.
 
 Every Foundation CI check is blocking:
 
 ```text
-pnpm install --frozen-lockfile
+bun install --frozen-lockfile
 node scripts/audit-rules.mjs
-pnpm lint
-pnpm typecheck
-pnpm test
-pnpm build
+bun run lint
+bun run typecheck
+bun run test
+bun run build
 ```
 
 The workflow checks out the exact pull-request head SHA for validation. A failed Audit, Lint, Typecheck, Test, or Build check blocks promotion.
+
+## Git hooks
+
+The repository ships its own hooks in `.githooks/`. They are plain shell
+scripts that delegate to one Node entry point, so there is no hook manager to
+install and no dependency to keep current.
+
+```text
+.githooks/pre-commit   fast checks against the staged files
+.githooks/pre-push     heavier checks against the changed files
+.githooks/commit-msg   conventional commit message validation
+```
+
+Install them once per clone:
+
+```bash
+bun run hooks:install
+```
+
+That writes `core.hooksPath` into the repository's own git configuration, so it
+travels with the clone rather than with a machine-wide setting. A global
+`core.hooksPath` is common on developer machines and silently disables
+repository hooks, so the installer reports it when it finds one.
+
+```bash
+bun run hooks:status    # report whether the hooks are active
+```
+
+### Severity tiers
+
+Checks are grouped by what they protect:
+
+| Tier | Checks | Behaviour |
+| --- | --- | --- |
+| Blocking | governance registry, workflow policy, plan contract | the commit is refused |
+| Advisory | constitutional audit | the failure is reported, the commit proceeds |
+| Push-level | typecheck, audit, contract drift | the push is refused |
+
+A check only runs when a changed file matches what it inspects. A commit that
+touches documentation does not pay for the type checker.
+
+### Agent guardrails
+
+The guard in `cli/dev/hooks/agent-guard.mjs` reviews what a coding agent is
+about to do rather than what it wrote. It refuses destructive shell commands,
+force pushes, hard resets, and writes to environment files, and it warns on
+paths governed by the repository contract.
+
+```bash
+bun run hooks:guard
+```
+
+The Claude Code hook configuration in `.claude/settings.json` wires the guard
+into the tool-use events of the agent harness.
 
 The Production PostgreSQL Certification workflow is:
 
@@ -106,6 +160,41 @@ fresh PostgreSQL
 **It runs only on manual dispatch** (`workflow_dispatch`). Database or deployment-sensitive changes should be certified manually via dispatch before or after promotion; the automatic pipeline does not block on it.
 
 Additional manual workflow: `.github/workflows/manual-verification.yml` (Python microservices + E2E browser flows).
+
+## Development console
+
+The console shows the development plan, the local coding-agent fleet, and the
+governance registry in one place. It is the only user interface for
+development state.
+
+```bash
+# terminal 1 — the read-only state server
+bun run fleet:dev
+
+# terminal 2 — the console
+bun run dev:console
+```
+
+The console listens on `http://127.0.0.1:3002` and the state server on
+`http://127.0.0.1:3012`. The console reads the state server through its own
+proxy routes, so the development state has exactly one owner.
+
+```text
+Views: overview · plan · fleet · agents · notes · hooks
+```
+
+The state server is read-only. Every mutation of the plan goes through the
+command line interface:
+
+```bash
+node cli/mw.mjs dev plan new --type feature --title "..."
+node cli/mw.mjs dev task add <plan_id> --milestone M1 --title "..."
+node cli/mw.mjs dev done <task_code>
+node cli/mw.mjs dev brief
+```
+
+`dev done` runs the task's validation command and refuses the close when that
+command fails, so a task cannot be declared done without evidence.
 
 ## Change discipline
 

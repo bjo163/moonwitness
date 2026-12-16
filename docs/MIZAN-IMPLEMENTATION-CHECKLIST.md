@@ -130,7 +130,7 @@ Gunakan checklist ini sebagai urutan kerja. Item tidak boleh ditandai selesai ha
 - [ ] Test migrasi idempotent dan unresolved handling.
 - [ ] Jalankan `node scripts/mizan-review-probes.mjs` dan perbarui temuan setelah perbaikan.
 - [ ] Jalankan `node scripts/audit-rules.mjs`.
-- [ ] Jalankan `pnpm test:scripts` dengan dependency state yang bersih.
+- [ ] Jalankan `bun run test:scripts` dengan dependency state yang bersih.
 - [ ] Jalankan test aplikasi yang relevan dan catat versi Node/pnpm/database.
 - [ ] Review manual oleh pemilik metode, pemilik Witness, dan reviewer domain.
 - [ ] Publish profile hanya setelah semua gate P1 ditutup atau diberi pengecualian tertulis.

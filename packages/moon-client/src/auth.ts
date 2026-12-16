@@ -80,16 +80,79 @@ export async function refreshSession(): Promise<AuthSessionState> {
   }
 }
 
+/**
+ * The challenge an account with a second factor receives.
+ *
+ * The login succeeds at the password step but no session is issued yet, so
+ * the caller has to confirm the second factor before the account is open.
+ */
+export interface MfaChallenge {
+  mfaRequired: true
+  challengeId: string
+  expiresAt: string
+  channel: "authenticator" | "email"
+}
+
 export async function loginSession(credentials: {
   username?: string
   email?: string
   password?: string
-  role?: UserRole
+  role?: UserRole;
 }): Promise<AuthSessionState> {
-  const response = await apiPost<{ user?: UserProfile }>("/api/auth/session/login", credentials)
+  const response = await apiPost<{ user?: UserProfile } & Partial<MfaChallenge>>(
+    "/api/auth/session/login",
+    credentials
+  )
+
+  // A second factor is outstanding: the password was accepted but the
+  // account stays closed until the code is confirmed.
+  if (response?.mfaRequired) {
+    const challenge = response as MfaChallenge
+    throw new MfaRequiredError(challenge)
+  }
+
   const session = sessionFromUser(response?.user)
   if (!session.isAuthenticated) {
     throw new Error("Authentication failed")
+  }
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event(AUTH_CHANGE_EVENT))
+  }
+  return session
+}
+
+/**
+ * Raised when the password was accepted but a second factor is outstanding.
+ *
+ * The challenge travels with the error so the caller can continue the flow
+ * without asking the visitor to sign in again.
+ */
+export class MfaRequiredError extends Error {
+  readonly challenge: MfaChallenge
+
+  constructor(challenge: MfaChallenge) {
+    super("A second factor is required to finish signing in.")
+    this.name = "MfaRequiredError"
+    this.challenge = challenge
+  }
+}
+
+/**
+ * Confirm the second factor and open the session.
+ */
+export async function verifyMfaSession(input: {
+  email: string
+  challengeId: string
+  otp: string
+}): Promise<AuthSessionState> {
+  const response = await apiPost<{ user?: UserProfile }>(
+    "/api/auth/mfa/verify",
+    input
+  )
+
+  const session = sessionFromUser(response?.user)
+  if (!session.isAuthenticated) {
+    throw new Error("The verification code was not accepted.")
   }
   if (typeof window !== "undefined") {
     window.dispatchEvent(new Event(AUTH_CHANGE_EVENT))

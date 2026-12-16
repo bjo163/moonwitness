@@ -132,8 +132,10 @@ The shared design system is based on:
 - shadcn/ui
 - Tailwind CSS v4
 - semantic CSS variables
-- Geist for product UI
+- Orbitron for display type and instrument labels
+- Inter for interface text
 - JetBrains Mono for technical values where appropriate
+- IBM Plex Mono for live counters and measurements
 - Amiri for Arabic content
 - Light, Dark, and System themes
 
@@ -179,9 +181,11 @@ Do not introduce arbitrary global color aliases when an existing semantic token 
 - Do not implement a competing theme provider.
 
 ## 11. Typography
-- Use sentence/title case for product headings.
-- Do not introduce decorative display fonts for the product UI.
+- Instrument labels use uppercase with tracked spacing; the display face carries
+  section titles and the wordmark.
+- Reading copy uses the interface face and stays within a readable measure.
 - Use `font-mono` only where technical values benefit from it.
+- Use `font-numeric` for live counters and measurements.
 - Use `.arabic-text` for Arabic reading experiences where appropriate.
 
 ## 12. Component Naming
@@ -200,15 +204,15 @@ ErrorBoundary
 Avoid decorative or themed prefixes.
 
 ## 13. Visual Design
-Use a compact, text-first research publication presentation. The canonical specification is
-[Research UI guidelines](docs/RESEARCH-UI.md). Apply it to new UI and touched views.
+The public surface is an instrument console. The canonical specification is
+[Mission UI guidelines](docs/MISSION-UI.md). Apply it to new UI and touched views.
 
-- Page titles: text-2xl, optionally sm:text-3xl; section titles: text-lg or text-xl.
-- Reading text: text-base with leading-relaxed and a measure around 65–75 characters.
+- Section titles use the display face and may reach text-4xl; reading copy stays
+  within text-lg.
+- Reading text uses leading-relaxed and a measure around 65–75 characters.
 - UI text: text-sm; metadata: text-xs. Do not shrink prose to increase density.
-- Prefer document sections, reference lists, and tables separated by thin borders.
-- Use section padding py-6 or py-8 and gaps of 3–6 spacing units.
-- Avoid promotional heroes, uppercase headings, decorative blur, gradients, and oversized whitespace.
+- The console chrome is shared: a numbered section chip, the title, the
+  quotation, and a live readout. Reuse it rather than inventing a new frame.
 - Cards are for distinct interactive or status groups; use rounded-md and no default shadow.
 - Keep source, edition, revision, and citations near the content they qualify.
 - Preserve legible Arabic line height, touch targets, keyboard focus, and runtime themes.
@@ -308,7 +312,7 @@ No parallel implementation should silently compete with these owners.
 - Renaming a duplicate component, moving it to a differently named file, or
   wrapping the same markup does not satisfy reuse. The audit treats equivalent
   duplicate definitions as a refactor finding.
-- Use `node scripts/audit-rules.mjs` and `pnpm test:scripts`; inspect component
+- Use `node scripts/audit-rules.mjs` and `bun run test:scripts`; inspect component
   health findings. Components rated `extract-now` need decomposition before
   adding more behavior. Do not silence a finding by changing its name.
 <!-- END:moonwitness-core-rules -->

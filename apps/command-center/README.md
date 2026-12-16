@@ -30,12 +30,12 @@
 
 ```bash
 # Start Command Center on Port 3001
-pnpm --filter command-center dev
+bun run --filter command-center dev
 ```
 
 ---
 
 ## 🧪 Verification
 ```bash
-pnpm --filter command-center typecheck
+bun run --filter command-center typecheck
 ```

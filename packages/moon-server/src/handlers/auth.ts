@@ -20,6 +20,13 @@ import {
 } from '../utils/auth.js'
 import { withDomainSpan } from '../telemetry.js'
 import { SpanStatusCode } from '@opentelemetry/api'
+import {
+  createMfaChallenge,
+  emailMfaCode,
+  isMfaRequired,
+  mfaChannelFor,
+  newMfaCode,
+} from './auth-mfa.js'
 
 export interface AuthConfig {
   jwtSecret: string
@@ -103,6 +110,40 @@ export async function handleLogin(
         return sendJson(res, 401, { error: 'Invalid credentials' }, req)
       }
 
+      const userEmail = user.email || user.login || ''
+
+      // An account that requires a second factor gets a challenge instead of
+      // a session. No token is issued until the factor is confirmed.
+      if (isMfaRequired(user)) {
+        const channel = mfaChannelFor(user)
+        const emailedCode = channel === 'email' ? newMfaCode() : null
+        const { challengeId, expiresAt } = await createMfaChallenge(
+          env,
+          user.id,
+          channel,
+          emailedCode
+        )
+
+        if (emailedCode) {
+          await emailMfaCode(
+            config,
+            userEmail,
+            user.name || user.login || 'Operator',
+            emailedCode
+          )
+        }
+
+        span?.setAttribute('auth.user_id', user.id)
+        span?.setStatus({ code: SpanStatusCode.OK })
+        logger.info('moon.auth', `Second factor required for ${userEmail} via ${channel}`)
+        return sendJson(
+          res,
+          200,
+          { mfaRequired: true, challengeId, expiresAt, channel },
+          req
+        )
+      }
+
       const token = issueJwt(
         { sub: user.id, email: user.email || user.login, tokenVersion: user.token_version || user.tokenVersion || 1 },
         config.jwtSecret
@@ -110,22 +151,21 @@ export async function handleLogin(
 
       const { role, clearanceLevel } = await resolveUserRole(user.id, env)
 
-      const userEmail = user.email || user.login || ''
       span?.setAttribute('auth.user_id', user.id)
       span?.setAttribute('auth.role', role)
       span?.setStatus({ code: SpanStatusCode.OK })
       logger.info('moon.auth', `User ${userEmail} authenticated via PostgreSQL database`)
-      return sendJson(res, 200, { 
-        token, 
-        user: { 
-          id: user.id, 
-          email: userEmail, 
+      return sendJson(res, 200, {
+        token,
+        user: {
+          id: user.id,
+          email: userEmail,
           name: user.name || user.login || 'Administrator',
           role,
           clearanceLevel,
           title: clearanceLevel >= 3 ? 'System Administrator' : 'Staff Member',
           partnerId: user.partner_id || user.partnerId
-        } 
+        }
       }, req)
     } catch (err: any) {
       span?.setStatus({ code: SpanStatusCode.ERROR, message: err?.message || String(err) })
@@ -322,10 +362,13 @@ export async function handleVerifyOtp(
 ): Promise<void> {
   try {
     const body = await parseBody(req)
-    const { email, code } = body
+    // The contract names the field `otp`; `code` stays accepted so older
+    // clients keep working.
+    const { email, otp, code } = body
+    const submitted = otp ?? code
 
-    if (!email || !code) {
-      return sendJson(res, 400, { error: 'Email and code required' }, req)
+    if (!email || !submitted) {
+      return sendJson(res, 400, { error: 'Email and verification code required' }, req)
     }
 
     const VxUser = getModel('vx.user')
@@ -342,7 +385,7 @@ export async function handleVerifyOtp(
     }
 
     const user = users[0]
-    const tokenHash = hashOtpToken(user.id, String(code).trim())
+    const tokenHash = hashOtpToken(user.id, String(submitted).trim())
 
     const challenges = await VxAuthChallenge.fetch(
       VxAuthChallenge as any,
@@ -406,10 +449,13 @@ export async function handleResetPassword(
 ): Promise<void> {
   try {
     const body = await parseBody(req)
-    const { email, code, newPassword } = body
+    // The contract names the field `otp`; `code` stays accepted so older
+    // clients keep working.
+    const { email, otp, code, newPassword } = body
+    const submitted = otp ?? code
 
-    if (!email || !code || !newPassword) {
-      return sendJson(res, 400, { error: 'Email, code, and new password required' }, req)
+    if (!email || !submitted || !newPassword) {
+      return sendJson(res, 400, { error: 'Email, verification code, and new password required' }, req)
     }
 
     const VxUser = getModel('vx.user')
@@ -426,7 +472,7 @@ export async function handleResetPassword(
     }
 
     const user = users[0]
-    const tokenHash = hashOtpToken(user.id, String(code).trim())
+    const tokenHash = hashOtpToken(user.id, String(submitted).trim())
 
     const challenges = await VxAuthChallenge.fetch(
       VxAuthChallenge as any,

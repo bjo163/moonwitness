@@ -62,5 +62,5 @@ export function SystemSettingsToolbar() {
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @workspace/state typecheck
+bun run --filter @workspace/state typecheck
 ```

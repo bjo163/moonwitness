@@ -1,40 +1,72 @@
 /**
- * Research UI guidelines auditor for MoonWitness publication surfaces.
- * Enforces text-first density, academic reading typography, compact section rhythm,
- * and restrained surface presentation according to docs/RESEARCH-UI.md and AGENTS.md.
+ * Mission UI auditor for the MoonWitness OS public surfaces.
+ *
+ * The public surface is an instrument console, so the guard protects the
+ * properties a reader depends on rather than the styling of a document:
+ * a title must stay legible, prose must stay within a readable measure, and
+ * an interactive control must remain reachable.
+ *
+ * The blueprint's own visual language — uppercase instrument labels, large
+ * display type, glow, and gradient surfaces — is permitted inside the mission
+ * shell and outside the reading column.
  */
+
+/** The routes that carry the platform's reading surfaces. */
+const READING_SURFACES = ["knowledge", "auth"]
+
 export function researchUiFindings(file, content) {
   const normalizedPath = file.replaceAll('\\', '/')
-  
-  // Scope: public publication surfaces in apps/web/components
-  // Exclude 3D canvas shader layers that need internal scene blur filters
-  if (!/^apps\/web\/components\/(?:hero|home|knowledge|auth|layouts|observatory|profile|shell)\/.*\.tsx$/.test(normalizedPath)) return []
+
+  // Scope: the public mission surfaces in apps/web.
+  if (!/^apps\/web\/components\/(?:hero|home|knowledge|auth|layouts|observatory|profile|shell)\/.*\.tsx$/.test(normalizedPath)) {
+    return []
+  }
   if (normalizedPath.includes('cosmic-3d-background.tsx')) return []
 
   const findings = []
+  const isReadingSurface = READING_SURFACES.some((surface) =>
+    normalizedPath.includes(`/components/${surface}/`),
+  )
+
   const rules = [
-    // 1. Display typography: text-2xl or text-3xl for page titles, text-lg/xl for sections; reject oversized display type
-    [/^(?:.*:)?text-[4-9]xl$/, 'Use text-2xl or text-3xl page titles (avoid oversized display type)'],
-    [/^(?:.*:)?text-\[(?:3[6-9]|[4-9]\d|\d{3,})px\]$/, 'Use standard text-2xl/3xl typography tokens instead of arbitrary large px'],
+    // 1. Display type must not outgrow the panel it sits in. A section title
+    //    may be large; an arbitrary pixel size is not a token.
+    [/^(?:.*:)?text-\[(?:4[8-9]|[5-9]\d|\d{3,})px\]$/, 'Use a display type token instead of an arbitrary pixel size'],
 
-    // 2. Text case: sentence case for headings and reading prose; avoid shouting uppercase
-    [/^(?:.*:)?uppercase$/, 'Use sentence case for headings and reading text (avoid loud uppercase)'],
+    // 2. Letter spacing stays inside the instrument vocabulary. The wide
+    //    tracking used by blueprint labels is allowed; an extreme value that
+    //    breaks legibility is not.
+    [
+      /^(?:.*:)?tracking-\[(?:[1-9]|\.\d{3,})(?:em|px|rem)\]$/,
+      'Keep tracking within a legible range for instrument labels',
+    ],
 
-    // 3. Letter spacing: normal or tight tracking; avoid over-spaced tracking
-    [/^(?:.*:)?tracking-(?:widest|wider|\[.+\])$/, 'Use normal or tight letter spacing for compact readability'],
+    // 3. Reading surfaces keep their line height. The console may compress
+    //    panels; prose may not.
+    ...(isReadingSurface
+      ? [
+          [
+            /^(?:.*:)?leading-(?:none|tight|snug)$/,
+            'Keep reading line height relaxed so the text stays readable',
+          ],
+        ]
+      : []),
 
-    // 4. Decorative surface effects: avoid blur, gradients, and drop shadows
-    [/^(?:.*:)?(?:backdrop-blur.*|blur-.*|bg-gradient-.*|bg-linear-.*|bg-radial-.*|shadow-(?:sm|md|lg|xl|2xl))$/, 'Remove decorative surface effects, gradients, and drop shadows'],
+    // 4. Reading surfaces keep a readable measure. The console may run wide.
+    ...(isReadingSurface
+      ? [
+          [
+            /^(?:.*:)?max-w-\[(?:1[6-9]\d{2}|[2-9]\d{3})px\]$/,
+            'Keep reading paragraphs within a readable measure',
+          ],
+        ]
+      : []),
 
-    // 5. Text density & section rhythm: py-6 or py-8 for compact document rhythm (allow navbar top clearance)
-    [/^(?:.*:)?(?:py|pb)-(?:12|14|16|20|24|28|32|36|40|48)$/, 'Use compact section spacing (py-6 or py-8) for dense research text'],
-    [/^(?:.*:)?pt-(?:28|32|36|40|48)$/, 'Use compact section top spacing (allowing max navbar clearance pt-16..pt-24)'],
+    // 5. A decorative bounce on a structural element reads as a defect.
+    [/^(?:.*:)?animate-(?:bounce|ping)$/, 'Avoid decorative bouncing on structural elements'],
 
-    // 6. Layout gaps: gap-3 to gap-6 for high information density
-    [/^(?:.*:)?gap-(?:12|14|16|20|24|28|32)$/, 'Use compact gaps (gap-3 to gap-6) for high information density'],
-
-    // 7. Animations: avoid decorative bouncing or pulsating animations on structural elements
-    [/^(?:.*:)?animate-(?:bounce|ping)$/, 'Avoid decorative bouncing or pulsating animations in research UI'],
+    // 6. An interactive control must keep a reachable target.
+    [/^(?:.*:)?h-\[[1-3]?[0-9]?px\]$/, 'Keep interactive controls at a reachable height'],
   ]
 
   for (const match of content.matchAll(/className\s*=\s*"([^"]*)"/g)) {

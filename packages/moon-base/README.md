@@ -57,7 +57,7 @@ const activeOperators = await (UserModel as any).search(UserModel, env, [
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @moon/base test
+bun run --filter @moon/base test
 ```
 
 ## ??? View Configuration

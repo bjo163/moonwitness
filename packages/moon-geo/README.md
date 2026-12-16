@@ -48,7 +48,7 @@ console.log(`Distance to Ka'bah: ${distanceKm.toFixed(1)} km`)
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @moon/geo typecheck
+bun run --filter @moon/geo typecheck
 ```
 
 ## ??? View Configuration

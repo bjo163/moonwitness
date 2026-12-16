@@ -47,8 +47,8 @@ await loadDemoData()
 ## 🧪 Verification
 
 ```bash
-pnpm --filter @moon/project typecheck
-pnpm --filter @moon/project build
+bun run --filter @moon/project typecheck
+bun run --filter @moon/project build
 ```
 
 ## ??? View Configuration

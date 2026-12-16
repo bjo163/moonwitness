@@ -58,5 +58,5 @@ try {
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @workspace/error typecheck
+bun run --filter @workspace/error typecheck
 ```

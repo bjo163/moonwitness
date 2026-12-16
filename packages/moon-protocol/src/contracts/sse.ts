@@ -5,6 +5,7 @@
  * Ensures both publish() and useRealtimeStream() are type-safe.
  */
 import { z } from 'zod'
+import { AgentFleetSchema } from './agent-telemetry.js'
 
 // ═══════════════════════════════════════════
 // 📡 SSE TOPIC PAYLOAD SCHEMAS
@@ -44,6 +45,8 @@ export const CrashReportPayloadSchema = z.object({
   timestamp: z.string().optional(),
 })
 
+export const AgentFleetPayloadSchema = AgentFleetSchema
+
 // ═══════════════════════════════════════════
 // 📡 SSE TOPIC MAP (Single Source of Truth)
 // ═══════════════════════════════════════════
@@ -63,6 +66,7 @@ export const SSE_TOPIC_MAP = {
   module_update: ModuleUpdatePayloadSchema,
   prayer_alert: PrayerAlertPayloadSchema,
   crash_report: CrashReportPayloadSchema,
+  agent_fleet: AgentFleetPayloadSchema,
 } as const
 
 export type SSETopicName = keyof typeof SSE_TOPIC_MAP

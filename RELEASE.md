@@ -36,11 +36,11 @@ Do not skip `dev` for ordinary releases. The automatic pipeline handles promotio
 For the exact candidate SHA on `dev` push:
 
 ```bash
-pnpm install --frozen-lockfile
-pnpm lint
-pnpm typecheck
-pnpm test
-pnpm build
+bun install --frozen-lockfile
+bun run lint
+bun run typecheck
+bun run test
+bun run build
 ```
 
 Database/deployment-sensitive candidates **additionally** require manual PostgreSQL certification:
@@ -78,8 +78,8 @@ The Auto Release workflow enforces:
 Production startup is not the migration mechanism. Before service promotion run:
 
 ```bash
-pnpm db:install
-pnpm --filter=api db:verify
+bun run db:install
+bun run --filter api db:verify
 ```
 
 No historical migration may be edited after application. Create a new additive/reviewed migration instead.

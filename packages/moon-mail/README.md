@@ -50,7 +50,7 @@ await sendTransactionalEmail({
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @moon/mail test
+bun run --filter @moon/mail test
 ```
 
 ## ??? View Configuration

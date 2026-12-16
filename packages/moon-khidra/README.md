@@ -53,7 +53,7 @@ console.log(`Coherence Score: ${score.coherenceIndex * 100}%`)
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @moon/khidra test
+bun run --filter @moon/khidra test
 ```
 
 ## ??? View Configuration

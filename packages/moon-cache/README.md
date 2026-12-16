@@ -53,5 +53,5 @@ const getCachedEphemeris = memoizeWithTtl(async (dateStr: string) => {
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @moon/cache typecheck
+bun run --filter @moon/cache typecheck
 ```

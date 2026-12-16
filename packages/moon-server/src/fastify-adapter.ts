@@ -27,6 +27,7 @@ import {
   handleGetSession,
   type AuthConfig,
 } from './handlers/auth.js'
+import { handleVerifyMfa, handleUpdateProfile } from './handlers/auth-mfa.js'
 import {
   handleDbStatus,
   handleMetaModels,
@@ -291,6 +292,8 @@ export class FastifyAdapter {
     this.addRawRoute(app, 'POST', '/auth/register', (req, res) => handleRegister(req, res, authConfig))
     this.addRawRoute(app, 'POST', '/auth/forgot-password', (req, res) => handleForgotPassword(req, res, authConfig))
     this.addRawRoute(app, 'POST', '/auth/verify-otp', (req, res) => handleVerifyOtp(req, res, authConfig))
+    this.addRawRoute(app, 'POST', '/auth/mfa/verify', (req, res) => handleVerifyMfa(req, res, authConfig))
+    this.addRawRoute(app, 'PUT', '/auth/profile', (req, res) => handleUpdateProfile(req, res, authConfig))
     this.addRawRoute(app, 'POST', '/auth/reset-password', (req, res) => handleResetPassword(req, res, authConfig))
     this.addRawRoute(app, 'POST', '/auth/logout', (req, res) => handleLogout(req, res, authConfig))
     this.addRawRoute(app, 'GET', '/auth/me', (req, res) => handleGetSession(req, res, authConfig))

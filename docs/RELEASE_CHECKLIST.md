@@ -47,8 +47,8 @@ The deployment is not complete until:
 - [ ] `node cli/mw.mjs prod-check` passes
 - [ ] API, web, and command-center artifacts build successfully
 - [ ] PostgreSQL and Redis are healthy
-- [ ] `pnpm --filter=api db:install` succeeds in the production API artifact/environment
-- [ ] `pnpm --filter=api db:verify` succeeds
+- [ ] `bun run --filter api db:install` succeeds in the production API artifact/environment
+- [ ] `bun run --filter api db:verify` succeeds
 - [ ] API reaches healthy `/health/ready`
 - [ ] command-center and web start only after API readiness
 - [ ] reverse proxy/TLS smoke checks pass on the real production domains

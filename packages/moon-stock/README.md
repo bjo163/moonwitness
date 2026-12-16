@@ -48,7 +48,7 @@ console.log(`Critical stock items: ${alerts.length}`)
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @moon/stock test
+bun run --filter @moon/stock test
 ```
 
 ## ??? View Configuration

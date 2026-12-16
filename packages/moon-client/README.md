@@ -53,5 +53,5 @@ const hadithData = await fetchHadithList("bukhari", 1, 10)
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @moon/client typecheck
+bun run --filter @moon/client typecheck
 ```

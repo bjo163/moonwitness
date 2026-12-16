@@ -51,5 +51,5 @@ export function OperatorBadge({ operatorName }: { operatorName: string }) {
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @workspace/auto-avatar typecheck
+bun run --filter @workspace/auto-avatar typecheck
 ```

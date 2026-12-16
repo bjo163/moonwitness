@@ -42,7 +42,7 @@ Every graph node and edge is traceable to its source:
 - **Application Projection**: `@moon/witness` graph & PostgreSQL database.
 - **Dedicated Adapters**: `MoonwitnessCorpusAdapter`, `FixtureAdapter`.
 - **Domain Importer**: `importCanonicalCorpus` mapping immutable releases into `wx.source`, `wx.provenance`, `wx.text.edition`, `wx.passage`, and `wx.content`.
-- **CLI Sync**: `pnpm corpus:sync --manifest <code|path> [--dry-run]`
+- **CLI Sync**: `bun run corpus:sync --manifest <code|path> [--dry-run]`
 
 ### 5. Pure Compute Astronomy
 - Precision astronomical calculations (Moon phase data, daily prayer times, Duha time, and Qibla vectors) without DB dependencies.
@@ -52,7 +52,7 @@ Every graph node and edge is traceable to its source:
 ## Installation
 
 ```bash
-pnpm --filter @moon/witness build
+bun run --filter @moon/witness build
 ```
 
 ---
@@ -123,7 +123,7 @@ console.log('Result Summary:', run.result?.summary)
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @moon/witness test
+bun run --filter @moon/witness test
 ```
 
 ## Matrix View Configuration

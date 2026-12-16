@@ -34,7 +34,8 @@ kept in this tree.
 
 | Document | Purpose |
 | --- | --- |
-| [RESEARCH-UI.md](./RESEARCH-UI.md) | Research publication visual specification. |
+| [MISSION-UI.md](./MISSION-UI.md) | MoonWitness OS mission console visual specification. |
+| [RESEARCH-UI.md](./RESEARCH-UI.md) | Superseded by MISSION-UI.md. Retained for the reading-surface history. |
 
 ## Mizan
 

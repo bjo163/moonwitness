@@ -162,7 +162,7 @@ async function run() {
     if (!integrity.valid) throw new Error(`Seed integrity check failed: ${integrity.errors.join(", ")}`)
     console.log("Database migration and canonical seed integrity checks passed.")
   } else {
-    console.log("Usage: pnpm tsx src/migrate.ts <diff|diff:additive|up|down|bootstrap|status|check|seed|demo|install|verify> [--demo] [--with-external]")
+    console.log("Usage: bun run tsx src/migrate.ts <diff|diff:additive|up|down|bootstrap|status|check|seed|demo|install|verify> [--demo] [--with-external]")
   }
 
   process.exit(0)

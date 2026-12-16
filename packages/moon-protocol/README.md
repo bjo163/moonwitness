@@ -66,5 +66,5 @@ const envelope = SuccessEnvelopeSchema(HadithListResponseSchema).parse({
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @moon/protocol typecheck
+bun run --filter @moon/protocol typecheck
 ```

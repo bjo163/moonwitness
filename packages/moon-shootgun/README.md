@@ -48,7 +48,7 @@ await dispatchShootgunOperation({
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @moon/shootgun typecheck
+bun run --filter @moon/shootgun typecheck
 ```
 
 ## ??? View Configuration

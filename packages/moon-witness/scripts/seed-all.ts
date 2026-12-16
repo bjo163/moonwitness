@@ -1,7 +1,7 @@
 /**
  * Master Seed Script — Seeds moon-witness data.
  *
- * Run: pnpm --filter @moon/witness seed
+ * Run: bun run --filter @moon/witness seed
  * Or:  npx tsx packages/moon-witness/scripts/seed-all.ts
  *
  * New canonical graph data is seeded first. Legacy flat scripture/tradition

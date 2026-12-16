@@ -35,6 +35,30 @@ export const ResetPasswordRequestSchema = z.object({
   newPassword: z.string().min(6),
 })
 
+/**
+ * The second factor is a time-based one-time password.
+ *
+ * The challenge id ties the code to the login attempt that created it, so a
+ * code verified for one attempt cannot be replayed against another.
+ */
+export const MfaVerifyRequestSchema = z.object({
+  email: z.string().email(),
+  challengeId: z.string().min(8),
+  otp: z.string().length(6),
+})
+
+/**
+ * The challenge a login attempt creates when the account requires a second
+ * factor. No token is issued until the code is verified.
+ */
+export const MfaChallengeResponseSchema = z.object({
+  mfaRequired: z.literal(true),
+  challengeId: z.string(),
+  expiresAt: z.string(),
+  /** The delivery channel the code was sent through. */
+  channel: z.enum(['authenticator', 'email', 'recovery_code']),
+})
+
 // ═══════════════════════════════════════════
 // 🔐 AUTH RESPONSE SCHEMAS
 // ═══════════════════════════════════════════
@@ -68,6 +92,39 @@ export const AuthSuccessSchema = z.object({
   success: z.boolean(),
   message: z.string().optional(),
 })
+
+/**
+ * The token issued once the second factor is confirmed.
+ */
+export const MfaVerifyResponseSchema = z.object({
+  token: z.string(),
+  user: UserProfileSchema,
+})
+
+/**
+ * The profile the account verification completes.
+ */
+export const UpdateProfileRequestSchema = z.object({
+  name: z.string().min(1).optional(),
+  country: z.string().optional(),
+  timezone: z.string().optional(),
+})
+
+export const UpdateProfileResponseSchema = z.object({
+  success: z.boolean(),
+  user: UserProfileSchema,
+})
+
+/**
+ * A login either issues a session or hands back a second-factor challenge.
+ *
+ * The branch is decided by the account, so the response carries one of the
+ * two shapes rather than a single object with optional halves.
+ */
+export const LoginResponseSchema = z.union([
+  AuthResponseSchema,
+  MfaChallengeResponseSchema,
+])
 
 // ═══════════════════════════════════════════
 // 🛡️ CLEARANCE & PERMISSION SCHEMAS
@@ -121,3 +178,9 @@ export type UserRole = z.infer<typeof UserRoleSchema>
 export type UserStatus = z.infer<typeof UserStatusSchema>
 export type OperatorClearance = z.infer<typeof OperatorClearanceSchema>
 export type UserEntity = z.infer<typeof UserEntitySchema>
+export type MfaVerifyRequest = z.infer<typeof MfaVerifyRequestSchema>
+export type MfaChallengeResponse = z.infer<typeof MfaChallengeResponseSchema>
+export type MfaVerifyResponse = z.infer<typeof MfaVerifyResponseSchema>
+export type LoginResponse = z.infer<typeof LoginResponseSchema>
+export type UpdateProfileRequest = z.infer<typeof UpdateProfileRequestSchema>
+export type UpdateProfileResponse = z.infer<typeof UpdateProfileResponseSchema>

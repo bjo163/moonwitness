@@ -4,7 +4,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "predev": "pnpm --filter \"@moon/*\" build",
+    "predev": "bun run --filter \"@moon/*\" build",
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",

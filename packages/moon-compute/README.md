@@ -65,5 +65,5 @@ console.log(`Date: ${hijri.day} ${hijri.monthName} ${hijri.year} AH`)
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @moon/compute test
+bun run --filter @moon/compute test
 ```

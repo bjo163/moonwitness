@@ -46,7 +46,7 @@ console.log(`Certificate issued: ${cert.serialNumber}`)
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @moon/crm test
+bun run --filter @moon/crm test
 ```
 
 ## ??? View Configuration

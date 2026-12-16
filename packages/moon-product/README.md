@@ -48,7 +48,7 @@ await grantProductAccess("user-42", "pack-hadith-bukhari-audio")
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @moon/product test
+bun run --filter @moon/product test
 ```
 
 ## ??? View Configuration

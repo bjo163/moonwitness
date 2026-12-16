@@ -52,7 +52,7 @@ console.log(`Resolution Method: ${method.selectedMethod} (Confidence: ${method.c
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @moon/mizan test
+bun run --filter @moon/mizan test
 ```
 
 ## ??? View Configuration

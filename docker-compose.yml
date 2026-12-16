@@ -109,7 +109,7 @@ services:
         NEXT_PUBLIC_API_URL: ${PUBLIC_API_URL:?PUBLIC_API_URL must be set in .env.production}
     container_name: mw_command_center
     restart: unless-stopped
-    command: ["pnpm", "--filter", "command-center", "start"]
+    command: ["bun", "run", "--filter", "command-center", "start"]
     environment:
       NODE_ENV: production
       PORT: 3001
@@ -132,7 +132,7 @@ services:
         NEXT_PUBLIC_API_URL: ${PUBLIC_API_URL:?PUBLIC_API_URL must be set in .env.production}
     container_name: mw_web
     restart: unless-stopped
-    command: ["pnpm", "--filter", "web", "start"]
+    command: ["bun", "run", "--filter", "web", "start"]
     environment:
       NODE_ENV: production
       PORT: 3000

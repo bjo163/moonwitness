@@ -2,7 +2,7 @@
  * Witness Corpus Sync CLI
  *
  * Usage:
- *   pnpm --filter=@moon/witness sync --manifest <code|path> [--dry-run]
+ *   bun run --filter @moon/witness sync --manifest <code|path> [--dry-run]
  *
  * Implements deterministic sync from a release artifact or pinned revision
  * into the canonical @moon/witness domain graph models.

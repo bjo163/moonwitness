@@ -38,6 +38,9 @@ export * from './contracts/system.js'
 // ── SSE CONTRACTS (Typed Realtime Topics) ─────────────────────
 export * from './contracts/sse.js'
 
+// ── AGENT FLEET CONTRACTS (Local harness telemetry) ──────────
+export * from './contracts/agent-telemetry.js'
+
 // ── EXTERNAL CONTRACTS (NASA, USGS, Weather, Markets) ─────────
 export * from './contracts/external.js'
 

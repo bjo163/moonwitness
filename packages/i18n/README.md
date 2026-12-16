@@ -46,5 +46,5 @@ const verseNumber = formatArabicNumber(255) // "٢٥٥"
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @workspace/i18n typecheck
+bun run --filter @workspace/i18n typecheck
 ```

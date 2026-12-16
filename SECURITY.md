@@ -15,7 +15,7 @@ Operational requirements:
   refuses to start when required database, Redis, or JWT secrets are absent.
 - PostgreSQL and Redis are intentionally not host-published. Reach them only from
   the API container or through a separately authenticated, temporary maintenance path.
-- Apply migrations through `pnpm --filter api db:migrate` or `db:install`; do not rely on startup DDL.
+- Apply migrations through `bun run --filter api db:migrate` or `db:install`; do not rely on startup DDL.
 - Back up PostgreSQL before production migrations. Validate restoration in a separate environment
-  using `pg_restore`, then run `pnpm --filter api db:verify`.
+  using `pg_restore`, then run `bun run --filter api db:verify`.
 - Keep `.env` files, backups, and runtime logs out of Git.

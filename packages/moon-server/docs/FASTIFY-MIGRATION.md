@@ -149,11 +149,11 @@ Only transport infrastructure inside `@moon/server` may depend directly on Fasti
 Canonical verification:
 
 ```bash
-pnpm install --frozen-lockfile
-pnpm lint
-pnpm typecheck
-pnpm test
-pnpm build
+bun install --frozen-lockfile
+bun run lint
+bun run typecheck
+bun run test
+bun run build
 ```
 
 Production candidates additionally run PostgreSQL certification, backup/restore smoke, readiness checks, SSE/security regressions, and the normal `dev -> main` promotion flow.

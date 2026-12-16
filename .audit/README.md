@@ -26,16 +26,16 @@ The generated report is derived from source/config/evidence. Human-readable repo
 ## Commands
 
 ```text
-pnpm audit:umbrella
-pnpm audit:umbrella:json
-pnpm audit:umbrella:validate
-pnpm audit:umbrella:check
-pnpm audit:umbrella:render
-pnpm audit:umbrella:render:check
-pnpm audit:umbrella:dry-run
-pnpm audit:umbrella:fix-safe
-pnpm audit:umbrella:certify
-pnpm audit:umbrella:ci
+bun run audit:umbrella
+bun run audit:umbrella:json
+bun run audit:umbrella:validate
+bun run audit:umbrella:check
+bun run audit:umbrella:render
+bun run audit:umbrella:render:check
+bun run audit:umbrella:dry-run
+bun run audit:umbrella:fix-safe
+bun run audit:umbrella:certify
+bun run audit:umbrella:ci
 ```
 
 `audit:umbrella` writes `.audit/umbrella-report.json` using repository-visible source evidence.
@@ -223,7 +223,7 @@ Programmatic drift checks currently verify:
 ```text
 Compose dependency targets exist
 Dockerfile references exist
-pnpm --filter targets resolve to workspace package names
+bun run --filter targets resolve to workspace package names
 Compose environment references exist in .env.production.example
 application container ports match mapped APP_PORTS constants
 host-port defaults are unique

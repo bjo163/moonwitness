@@ -20,6 +20,12 @@ import {
   ForgotPasswordRequestSchema,
   VerifyOtpRequestSchema,
   ResetPasswordRequestSchema,
+  MfaVerifyRequestSchema,
+  MfaChallengeResponseSchema,
+  MfaVerifyResponseSchema,
+  LoginResponseSchema,
+  UpdateProfileRequestSchema,
+  UpdateProfileResponseSchema,
   AuthResponseSchema,
   SessionResponseSchema,
   AuthSuccessSchema,
@@ -74,10 +80,19 @@ function registerBuiltInEndpoints(): void {
     method: 'POST',
     path: '/auth/login',
     tags: ['Authentication'],
-    description: 'Authenticate and obtain a JWT bearer token.',
+    description: 'Authenticate and obtain a JWT bearer token, or a second-factor challenge.',
     auth: 'none',
     body: LoginRequestSchema,
-    response: AuthResponseSchema,
+    response: LoginResponseSchema,
+  })
+  defineEndpoint({
+    method: 'POST',
+    path: '/auth/mfa/verify',
+    tags: ['Authentication'],
+    description: 'Confirm the second factor and obtain a JWT bearer token.',
+    auth: 'none',
+    body: MfaVerifyRequestSchema,
+    response: MfaVerifyResponseSchema,
   })
   defineEndpoint({
     method: 'POST',
@@ -114,6 +129,15 @@ function registerBuiltInEndpoints(): void {
     auth: 'none',
     body: ResetPasswordRequestSchema,
     response: AuthSuccessSchema,
+  })
+  defineEndpoint({
+    method: 'PUT',
+    path: '/auth/profile',
+    tags: ['Authentication'],
+    description: 'Complete the account profile with the country and the timezone.',
+    auth: 'user',
+    body: UpdateProfileRequestSchema,
+    response: UpdateProfileResponseSchema,
   })
   defineEndpoint({
     method: 'POST',

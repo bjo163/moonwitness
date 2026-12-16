@@ -56,5 +56,5 @@ describe("Astronomical Engine Tests", () => {
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @moon/testing test
+bun run --filter @moon/testing test
 ```

@@ -14,7 +14,7 @@ export async function bootstrapSystemData(): Promise<void> {
     (isSqlite() && process.env.NODE_ENV !== "production")
 
   if (!shouldBootstrap) {
-    console.log("[App] Automatic seed disabled; use pnpm db:install or pnpm db:seed.")
+    console.log("[App] Automatic seed disabled; use bun run db:install or bun run db:seed.")
     return
   }
 

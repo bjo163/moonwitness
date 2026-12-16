@@ -31,7 +31,7 @@ Next.js / Fastify  FastAPI / Models   Microservices / Daemons
 To export/update the canonical contract from the active protocol registry:
 
 ```bash
-pnpm contracts:export
+bun run contracts:export
 ```
 
 This derives `contracts/openapi/openapi.json` directly from `@moon/protocol` and `@moon/server`.
