@@ -91,7 +91,8 @@
   },
   "workspaces": [
     "apps/*",
-    "packages/*"
+    "packages/*",
+    "cli"
   ],
   "trustedDependencies": [
     "better-sqlite3",

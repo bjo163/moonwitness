@@ -1,0 +1,13 @@
+{
+  "name": "@moon/cli",
+  "version": "0.0.1",
+  "description": "Headless command line management suite for the repository",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@moon/fleet-observatory": "workspace:*"
+  },
+  "devDependencies": {
+    "vitest": "^1.6.1"
+  }
+}

@@ -171,15 +171,28 @@ export async function check(
 function writeAutoMigration(
   migrationsDir: string,
   label: string,
-  migrations: MigrationCommand[]
+  migrations: MigrationCommand[],
+  fileName?: string
 ): string {
   if (!fs.existsSync(migrationsDir)) fs.mkdirSync(migrationsDir, { recursive: true })
   const timestamp = new Date().toISOString().replace(/[-:T]/g, '').split('.')[0]
-  const filepath = path.join(migrationsDir, `${timestamp}_${label}.ts`)
+  const filepath = path.join(migrationsDir, fileName ?? `${timestamp}_${label}.ts`)
   const upStmts = migrations.map((migration) => `  await db.raw(${JSON.stringify(migration.up)})`).join('\n')
   const downStmts = [...migrations].reverse().map((migration) => `  await db.raw(${JSON.stringify(migration.down)})`).join('\n')
   fs.writeFileSync(filepath, `import type { Knex } from 'knex'\n\nexport async function up(db: Knex): Promise<void> {\n${upStmts}\n}\n\nexport async function down(db: Knex): Promise<void> {\n${downStmts}\n}\n`)
   return filepath
+}
+
+/**
+ * The baseline snapshot that currently describes the whole schema.
+ */
+function findBaselineFile(migrationsDir: string): string | null {
+  if (!fs.existsSync(migrationsDir)) return null
+  const baseline = fs
+    .readdirSync(migrationsDir)
+    .filter((file) => file.endsWith('.ts') && /_baseline\.ts$/.test(file))
+    .sort()[0]
+  return baseline ?? null
 }
 
 function detectNonReversible(migrations: MigrationCommand[]): boolean {
@@ -251,9 +264,58 @@ export async function snapshot(migrationsDir: string = path.join(process.cwd(), 
   if (detectNonReversible(migrations)) {
     throw new Error('Refusing to generate a non-reversible baseline. Supply an explicit rollback before continuing.')
   }
-  const filepath = writeAutoMigration(migrationsDir, 'baseline', migrations)
+  // The baseline keeps the name of the baseline it replaces, so the
+  // migration order stays the same: the baseline describes the schema
+  // before the migrations that follow it.
+  const existingBaseline = findBaselineFile(migrationsDir)
+  const filepath = writeAutoMigration(
+    migrationsDir,
+    'baseline',
+    migrations,
+    existingBaseline ?? undefined
+  )
+
+  // The baseline describes the whole schema as it stands now, so every
+  // migration that came before it is already folded into it. Keeping them
+  // would apply the same change twice, which fails the first time the
+  // baseline runs against a fresh database.
+  const superseded = removeSupersededMigrations(migrationsDir, path.basename(filepath))
+  if (superseded.length > 0) {
+    console.log(`Superseded migrations removed: ${superseded.join(', ')}`)
+  }
+
   console.log(`Baseline migration snapshot generated: ${filepath}`)
   return filepath
+}
+
+/**
+ * Remove the migrations that a baseline already contains.
+ *
+ * A baseline is stamped with the time it was taken, so it sorts after the
+ * migrations it replaces. Every file that sorts before it therefore
+ * describes a state the baseline already covers, and leaving it behind would
+ * apply the same change twice on a fresh database.
+ *
+ * When `all` is set, every migration is superseded: the baseline was taken
+ * against a database that did not carry any of them yet.
+ */
+export function removeSupersededMigrations(
+  migrationsDir: string,
+  baseline: string,
+  all = false
+): string[] {
+  const removed: string[] = []
+  if (!fs.existsSync(migrationsDir)) return removed
+
+  for (const file of fs.readdirSync(migrationsDir)) {
+    if (!file.endsWith('.ts')) continue
+    if (file === baseline) continue
+    if (!all && file >= baseline) continue
+    fs.unlinkSync(path.join(migrationsDir, file))
+    removed.push(file)
+  }
+
+  return removed
 }
 
 export async function up(migrationsDir: string = path.join(process.cwd(), 'migrations')) {
@@ -297,7 +359,16 @@ export async function bootstrap(migrationsDir: string = path.join(process.cwd(),
   if (process.env.NODE_ENV === 'production') {
     throw new Error('Production bootstrap requires reviewed migration files; use up() instead.')
   }
-  await snapshot(migrationsDir)
+  const baseline = await snapshot(migrationsDir)
+  if (baseline) {
+    // The baseline describes the whole schema as it stands now, so the
+    // migrations it replaces are already folded into it. On a zero-state
+    // install they would apply the same change twice.
+    const superseded = removeSupersededMigrations(migrationsDir, path.basename(baseline), true)
+    if (superseded.length > 0) {
+      console.log(`Superseded migrations removed: ${superseded.join(', ')}`)
+    }
+  }
   return up(migrationsDir)
 }
 

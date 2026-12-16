@@ -41,6 +41,8 @@
   },
   "devDependencies": {
     "@types/node": "^26.1.2",
+    "@workspace/eslint-config": "workspace:^",
+    "eslint": "^9",
     "tsx": "^4.7.0",
     "typescript": "^5.5.4"
   }

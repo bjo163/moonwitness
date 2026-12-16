@@ -39,6 +39,8 @@ jobs:
         with:
           node-version: '22'
       - run: bun install --frozen-lockfile
+      - name: Build Moon packages for contract resolution
+        run: bun run --filter "@moon/*" build
       - name: Constitutional & Enterprise UI Audit
         run: bun run audit:rules
       - name: Critical package testability policy
@@ -71,6 +73,8 @@ jobs:
         with:
           node-version: '22'
       - run: bun install --frozen-lockfile
+      - name: Build Moon packages for lint resolution
+        run: bun run --filter "@moon/*" build
       - run: bun run lint
 
   typecheck:
