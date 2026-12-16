@@ -1,41 +1,54 @@
-name: Auto Release
+name: Release
 
+# The release has two entry points.
+#
+# The automatic one promotes a green dev into main, bumps the patch
+# version, and tags the result. The tag push then re-enters this workflow
+# through the tag trigger, so the verification and the publish run against
+# the released commit rather than against the branch.
+#
+# The manual one releases an existing tag without promoting anything.
 on:
+  push:
+    tags:
+      - 'v*.*.*'
+      - 'v*.*.*-*'
   workflow_run:
     workflows: ["Foundation CI"]
     types: [completed]
     branches: [dev]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to release. Leave empty to promote dev into main.'
+        required: false
+        type: string
 
 permissions:
   contents: write
   actions: read
+  id-token: write
 
 concurrency:
-  group: auto-release
+  group: release-${{ github.workflow }}
   cancel-in-progress: false
 
 jobs:
-  release:
-    name: Promote, Bump, and Release
-    runs-on: ubuntu-latest
+  promote:
+    name: Promote dev into main
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 15
     if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.event == 'push' &&
-       github.event.workflow_run.head_branch == 'dev')
+      github.event_name == 'workflow_run' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'dev'
     steps:
       - name: Checkout main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: main
           fetch-depth: 0
-
-      - name: Setup Node.js
-        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
-        with:
-          node-version: '22'
 
       - name: Configure git identity
         run: |
@@ -67,16 +80,158 @@ jobs:
           git push origin main
           git push origin "v${NEW}"
 
-      - name: Create GitHub Release
-        if: steps.bump.outputs.skip != 'true'
-        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
-        with:
-          tag_name: ${{ steps.bump.outputs.tag }}
-          name: MoonWitness ${{ steps.bump.outputs.tag }}
-          generate_release_notes: true
-
       - name: Sync release back to dev
         if: steps.bump.outputs.skip != 'true'
         run: |
           set -euo pipefail
           git push origin main:dev
+
+  verify:
+    name: Verify Release
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    if: >-
+      github.event_name != 'workflow_run' &&
+      (github.event_name == 'push' ||
+       (github.event_name == 'workflow_dispatch' && inputs.tag != ''))
+    env:
+      CI: 'true'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+
+      - name: Verify tag, version, and main identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP_VERSION=$(node -p "require('./package.json').version")
+          EXPECTED_TAG="v${APP_VERSION}"
+          test "$GITHUB_REF_NAME" = "$EXPECTED_TAG" || {
+            echo "Release tag $GITHUB_REF_NAME does not match package.json version $EXPECTED_TAG."
+            exit 1
+          }
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" || {
+            echo "Release tag $GITHUB_REF_NAME does not point at the main branch."
+            exit 1
+          }
+          echo "Verified tag $EXPECTED_TAG against main."
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.4.5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build Moon packages
+        run: bun run --filter "@moon/*" build
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Test
+        run: bun run test
+
+      - name: Build All
+        run: bun run build
+
+  publish:
+    name: Publish to npm (Dry Run)
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 20
+    needs: verify
+    env:
+      CI: 'true'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.4.5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build All Packages
+        run: bun run --filter "@moon/*" build
+
+      - name: Dry Run Publish
+        shell: bash
+        run: |
+          echo "=== MoonWitness Release Dry Run ==="
+          echo "Tag: ${{ github.ref_name }}"
+          echo ""
+
+          for pkg in packages/*/; do
+            if [ -f "$pkg/package.json" ]; then
+              name=$(node -p "require('./$pkg/package.json').name")
+              version=$(node -p "require('./$pkg/package.json').version")
+              private=$(node -p "require('./$pkg/package.json').private || false")
+
+              if [ "$private" == "true" ]; then
+                echo "SKIP  $name@$version (private)"
+              else
+                echo "DRY   $name@$version"
+                cd "$pkg"
+                npm publish --dry-run --no-git-checks 2>&1 | head -20 || true
+                cd -
+              fi
+            fi
+          done
+
+          echo ""
+          echo "=== Dry Run Complete ==="
+          echo "No packages were published. Remove --dry-run flag to enable actual publishing."
+
+  release-notes:
+    name: Generate Release Notes
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 10
+    needs: verify
+    if: success()
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+
+      - name: Generate Changelog
+        run: |
+          set -euo pipefail
+          {
+            echo "## Changes"
+            echo ""
+            git log --pretty=format:'- %s (%h)' "${GITHUB_REF_NAME}^..${GITHUB_REF_NAME}" 2>/dev/null || \
+            git log -20 --pretty=format:'- %s (%h)'
+            echo ""
+          } > CHANGELOG.md
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: MoonWitness ${{ github.ref_name }}
+          body_path: CHANGELOG.md
+          generate_release_notes: true
