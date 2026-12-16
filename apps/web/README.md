@@ -31,12 +31,12 @@
 
 ```bash
 # Start Web Portal on Port 3000
-pnpm --filter web dev
+bun run --filter web dev
 ```
 
 ---
 
 ## 🧪 Verification
 ```bash
-pnpm --filter web typecheck
+bun run --filter web typecheck
 ```

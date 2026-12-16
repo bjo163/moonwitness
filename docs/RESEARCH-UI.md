@@ -37,7 +37,7 @@ or disable user text scaling to fit more information.
 
 ## Verification and scope
 
-Run node scripts/audit-rules.mjs and pnpm audit:rules. The publication-style
+Run node scripts/audit-rules.mjs and bun run audit:rules. The publication-style
 checks cover apps/web/components/hero, home, and knowledge. They inspect literal
 className strings for oversized display type, wide letter spacing, uppercase,
 decorative blur/gradients/shadows, and oversized section padding. They are

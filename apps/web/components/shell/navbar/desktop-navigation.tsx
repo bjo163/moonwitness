@@ -38,7 +38,7 @@ export function DesktopNavigation({
 
   return (
     <nav
-      className="hidden items-center gap-1 text-sm font-medium lg:flex"
+      className="hidden items-center gap-0.5 lg:flex"
       aria-label="Primary navigation"
     >
       {navLinks.map((link) => {
@@ -52,10 +52,10 @@ export function DesktopNavigation({
                 href={link.href}
                 aria-current={isActive(link) ? "page" : undefined}
                 className={cn(
-                  "flex min-h-11 items-center rounded-md px-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                  "flex min-h-11 items-center px-3 font-mono text-[0.6875rem] font-semibold tracking-[0.12em] uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                   isActive(link)
-                    ? "bg-accent text-accent-foreground"
-                    : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                    ? "border-b-2 border-primary text-primary"
+                    : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 {link.label}

@@ -24,6 +24,17 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(payload, { status: upstream.status })
   }
 
+  // An account with a second factor receives a challenge instead of a
+  // session, so no cookie is set until the factor is confirmed.
+  if (payload?.mfaRequired) {
+    return NextResponse.json({
+      mfaRequired: true,
+      challengeId: payload.challengeId,
+      expiresAt: payload.expiresAt,
+      channel: payload.channel,
+    })
+  }
+
   const response = NextResponse.json({ user: payload.user })
   setSessionCookie(response, payload.token)
   return response

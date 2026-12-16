@@ -1,5 +1,5 @@
-import { PublicHome } from "@/components/home/public-home"
+import { HomeView } from "@views/home/views/home-view"
 
 export default function HomePage() {
-  return <PublicHome />
+  return <HomeView />
 }

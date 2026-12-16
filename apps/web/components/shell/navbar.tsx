@@ -6,11 +6,12 @@ import { usePathname, useRouter } from "next/navigation"
 import { Moon } from "lucide-react"
 import { useAuthSession } from "@moon/client"
 import type { NavLinkConfig } from "@workspace/types"
-import { Button, GlobalSearchModal, NotificationBell } from "@workspace/ui"
+import { BinaIndicator, Button, Chip, GlobalSearchModal, NotificationBell } from "@workspace/ui"
 import { NAVIGATION_MESH } from "@workspace/types"
 import { commandCenterUrl } from "../../lib/app-urls"
 import { NavbarProfileMenu, type UserProfileData } from "./navbar-profile-menu"
-import { DesktopNavigation, MobileNavigation, MobileMenuTrigger } from "./navbar/index"
+import { MissionNavigation } from "./navbar/mission-navigation"
+import { MobileNavigation, MobileMenuTrigger } from "./navbar/index"
 
 export function WebNavbar({
   navLinks = NAVIGATION_MESH.portal,
@@ -23,7 +24,6 @@ export function WebNavbar({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false)
   const [userProfile, setUserProfile] = useState<UserProfileData | null>(null)
-  const [activeDesktopSubmenu, setActiveDesktopSubmenu] = useState<string | null>(null)
   const [activeMobileSubmenu, setActiveMobileSubmenu] = useState<string | null>(null)
   const mobileMenuTriggerRef = useRef<HTMLButtonElement>(null)
 
@@ -62,7 +62,6 @@ export function WebNavbar({
 
     setMobileMenuOpen(false)
     setActiveMobileSubmenu(null)
-    setActiveDesktopSubmenu(null)
   }
 
   const handleMobileEscape = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -74,30 +73,33 @@ export function WebNavbar({
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
+    <header className="sticky top-0 z-50 border-b border-border bg-surface-1/95 backdrop-blur supports-[backdrop-filter]:bg-surface-1/80">
+      <div className="mx-auto flex h-16 max-w-[1700px] items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/home" className="group flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-md border border-border bg-card text-primary transition-colors group-hover:bg-accent">
-            <Moon aria-hidden="true" className="h-5 w-5" />
+          <span className="relative flex size-10 items-center justify-center rounded-full border border-primary/40 bg-primary/10 text-primary">
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 rounded-full border border-primary/20"
+            />
+            <Moon aria-hidden="true" className="size-5" />
           </span>
-          <span>
-            <span className="block text-sm font-semibold text-foreground sm:text-base">
-              MoonWitness
+          <span className="hidden sm:block">
+            <span className="block font-display text-sm font-bold tracking-[0.08em] text-foreground uppercase">
+              MoonWitness OS
             </span>
-            <span className="block text-[10px] text-muted-foreground">
-              Public knowledge platform
+            <span className="block font-mono text-[0.5625rem] tracking-[0.16em] text-primary/70 uppercase">
+              Global Divine Observatory
             </span>
           </span>
         </Link>
 
-        <DesktopNavigation
-          navLinks={navLinks}
-          pathname={pathname}
-          activeDesktopSubmenu={activeDesktopSubmenu}
-          setActiveDesktopSubmenu={setActiveDesktopSubmenu}
-        />
+        <MissionNavigation />
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <Chip tone="success" dot className="hidden md:inline-flex">
+            Mission Online
+          </Chip>
+          <BinaIndicator level={0.7} className="hidden lg:flex" />
           <div className="hidden md:block">
             <GlobalSearchModal />
           </div>

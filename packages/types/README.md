@@ -59,5 +59,5 @@ const operator: UserProfile = {
 
 ## 🧪 Verification
 ```bash
-pnpm --filter @workspace/types typecheck
+bun run --filter @workspace/types typecheck
 ```

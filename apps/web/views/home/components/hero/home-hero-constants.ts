@@ -15,15 +15,22 @@ export type ExtraDivineData = {
   asmaulRight: string
 }
 
+/**
+ * The hero backdrops.
+ *
+ * These are the web derivatives of the blueprint references, produced by
+ * `scripts/optimize-hero-assets.mjs`. The blueprint masters stay in the
+ * repository as the design record.
+ */
 export const HERO_BACKGROUNDS = [
-  "/blueprint/BG-HERO-01.png",
-  "/blueprint/BG-HERO-02.png",
-  "/blueprint/BG-HERO-03.png",
-  "/blueprint/BG-HERO-04.png",
-  "/blueprint/BG-HERO-05.png",
-  "/blueprint/BG-HERO-06.png",
-  "/blueprint/BG-HERO-07.png",
-  "/blueprint/BG-HERO-08.png",
+  "/hero/BG-HERO-01.webp",
+  "/hero/BG-HERO-02.webp",
+  "/hero/BG-HERO-03.webp",
+  "/hero/BG-HERO-04.webp",
+  "/hero/BG-HERO-05.webp",
+  "/hero/BG-HERO-06.webp",
+  "/hero/BG-HERO-07.webp",
+  "/hero/BG-HERO-08.webp",
 ]
 
 export const HISTORY_EVENTS = [

@@ -71,5 +71,5 @@ import {
 ## 🧪 Verification
 
 ```bash
-pnpm --filter @workspace/ui typecheck
+bun run --filter @workspace/ui typecheck
 ```

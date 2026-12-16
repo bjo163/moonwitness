@@ -13,10 +13,15 @@
   --font-mono: "JetBrains Mono", monospace;
   --font-sans: "Geist", sans-serif;
   --font-arabic: "Amiri", serif;
+  /* MoonWitness OS typographic roles. The display face carries section titles
+     and instrument labels; the numeric face carries live counters. */
+  --font-display: "Orbitron", "Geist", sans-serif;
+  --font-numeric: "IBM Plex Mono", "JetBrains Mono", monospace;
+  --font-interface: "Inter", "Geist", sans-serif;
 }
 
 @theme inline {
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-display);
 
   /* Canonical Semantic Tokens */
   --color-background: var(--background);
@@ -59,6 +64,15 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
+  /* HUD surface hierarchy */
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-4: var(--surface-4);
+  --color-hud-line: var(--hud-line);
+  --color-hud-line-strong: var(--hud-line-strong);
+  --color-hud-glow: var(--hud-glow);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -69,45 +83,56 @@
 }
 
 :root {
+  /* MoonWitness OS palette — the light reading of the blueprint tokens.
+     Every pairing here clears 4.5:1 against its own background. */
   --background: #ffffff;
-  --foreground: #09090b;
-  --card: #ffffff;
-  --card-foreground: #09090b;
+  --foreground: #0a1620;
+  --card: #f7fafc;
+  --card-foreground: #0a1620;
   --popover: #ffffff;
-  --popover-foreground: #09090b;
-  --primary: #0369a1;
+  --popover-foreground: #0a1620;
+  --primary: #0b5c6e;
   --primary-foreground: #ffffff;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #18181b;
-  --muted: #f4f4f5;
-  --muted-foreground: #666670;
-  --accent: #f4f4f5;
-  --accent-foreground: #18181b;
-  --destructive: #dc2626;
+  --secondary: #e8f0f8;
+  --secondary-foreground: #0a1620;
+  --muted: #eef3f8;
+  --muted-foreground: #5a6b7d;
+  --accent: #f0e9f7;
+  --accent-foreground: #3d0a52;
+  --destructive: #c81e1e;
   --destructive-foreground: #ffffff;
-  --success: #15803d;
+  --success: #0f7a55;
   --success-foreground: #ffffff;
-  --warning: #b45309;
+  --warning: #8a5d00;
   --warning-foreground: #ffffff;
-  --info: #0369a1;
+  --info: #0b5c6e;
   --info-foreground: #ffffff;
-  --border: #e4e4e7;
-  --input: #e4e4e7;
-  --ring: #0284c7;
-  --chart-1: #0284c7;
-  --chart-2: #10b981;
-  --chart-3: #f59e0b;
-  --chart-4: #8b5cf6;
-  --chart-5: #ec4899;
+  --border: #cbd5e1;
+  --input: #cbd5e1;
+  --ring: #0b5c6e;
+  --chart-1: #0b5c6e;
+  --chart-2: #0f7a55;
+  --chart-3: #8a5d00;
+  --chart-4: #7a0093;
+  --chart-5: #c81e1e;
   --radius: 0.375rem;
-  --sidebar: #f8fafc;
-  --sidebar-foreground: #0f172a;
-  --sidebar-primary: #0369a1;
+  --sidebar: #f1f5f9;
+  --sidebar-foreground: #0a1620;
+  --sidebar-primary: #0b5c6e;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f1f5f9;
-  --sidebar-accent-foreground: #0f172a;
-  --sidebar-border: #e2e8f0;
-  --sidebar-ring: #0284c7;
+  --sidebar-accent: #e8f0f8;
+  --sidebar-accent-foreground: #0a1620;
+  --sidebar-border: #cbd5e1;
+  --sidebar-ring: #0b5c6e;
+
+  /* HUD surface hierarchy: four levels of elevation for the instrument panels. */
+  --surface-1: #f7fafc;
+  --surface-2: #eef3f8;
+  --surface-3: #e8f0f8;
+  --surface-4: #dfe8f2;
+  --hud-line: #cbd5e1;
+  --hud-line-strong: #94a5be;
+  --hud-glow: #0b5c6e;
 
   /* Domain visualization tokens: Quranic Tajweed */
   --tajweed-madda: #f43f5e;
@@ -122,44 +147,55 @@
 }
 
 .dark {
-  --background: #090d16;
-  --foreground: #f4f4f5;
-  --card: #0f172a;
-  --card-foreground: #f4f4f5;
-  --popover: #0f172a;
-  --popover-foreground: #f4f4f5;
-  --primary: #38bdf8;
-  --primary-foreground: #090d16;
-  --secondary: #1e293b;
-  --secondary-foreground: #f4f4f5;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --accent: #1e293b;
-  --accent-foreground: #f4f4f5;
-  --destructive: #f43f5e;
-  --destructive-foreground: #090d16;
-  --success: #34d399;
-  --success-foreground: #090d16;
-  --warning: #fbbf24;
-  --warning-foreground: #090d16;
-  --info: #38bdf8;
-  --info-foreground: #090d16;
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.15);
-  --ring: #38bdf8;
-  --chart-1: #38bdf8;
-  --chart-2: #34d399;
-  --chart-3: #fbbf24;
-  --chart-4: #a78bfa;
-  --chart-5: #f472b6;
-  --sidebar: #0f172a;
-  --sidebar-foreground: #f4f4f5;
-  --sidebar-primary: #38bdf8;
-  --sidebar-primary-foreground: #090d16;
-  --sidebar-accent: #1e293b;
-  --sidebar-accent-foreground: #f4f4f5;
-  --sidebar-border: rgba(255, 255, 255, 0.1);
-  --sidebar-ring: #38bdf8;
+  /* MoonWitness OS palette — the blueprint reading.
+     This is the canonical surface: deep space with cyan instrumentation. */
+  --background: #05090f;
+  --foreground: #e8f0f8;
+  --card: #0a1620;
+  --card-foreground: #e8f0f8;
+  --popover: #0a1620;
+  --popover-foreground: #e8f0f8;
+  --primary: #00DEFF;
+  --primary-foreground: #05090f;
+  --secondary: #10301f;
+  --secondary-foreground: #40DFA3;
+  --muted: #0d1c2a;
+  --muted-foreground: #94a5be;
+  --accent: #2a0d38;
+  --accent-foreground: #e8f0f8;
+  --destructive: #FF4444;
+  --destructive-foreground: #05090f;
+  --success: #40DFA3;
+  --success-foreground: #05090f;
+  --warning: #F5B924;
+  --warning-foreground: #05090f;
+  --info: #00DEFF;
+  --info-foreground: #05090f;
+  --border: #1c3242;
+  --input: #24405a;
+  --ring: #00DEFF;
+  --chart-1: #00DEFF;
+  --chart-2: #40DFA3;
+  --chart-3: #F5B924;
+  --chart-4: #A100C0;
+  --chart-5: #FF4444;
+  --sidebar: #071320;
+  --sidebar-foreground: #e8f0f8;
+  --sidebar-primary: #00DEFF;
+  --sidebar-primary-foreground: #05090f;
+  --sidebar-accent: #10301f;
+  --sidebar-accent-foreground: #40DFA3;
+  --sidebar-border: #1c3242;
+  --sidebar-ring: #00DEFF;
+
+  /* HUD surface hierarchy: four levels of elevation for the instrument panels. */
+  --surface-1: #0a1620;
+  --surface-2: #0d1c2a;
+  --surface-3: #10301f;
+  --surface-4: #14293a;
+  --hud-line: #1c3242;
+  --hud-line-strong: #94a5be;
+  --hud-glow: #00DEFF;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -203,6 +239,31 @@
   text-align: right;
   line-height: 2.3;
   letter-spacing: normal;
+}
+
+/* The radar sweep rotates continuously to signal a live readout. */
+@keyframes mw-radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* A status light breathes so a live signal reads apart from a static one. */
+@keyframes mw-glow-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.mw-glow-pulse {
+  animation: mw-glow-pulse 2.4s ease-in-out infinite;
 }
 
 /* Domain visualization: Tajweed recitation markup */

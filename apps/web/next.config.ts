@@ -43,6 +43,9 @@ const nextConfig: NextConfig = {
   },
   reactStrictMode: false,
   cacheComponents: false,
+  // The public surface is opened on the loopback interface, and the
+  // development resources must be allowed from it.
+  allowedDevOrigins: ["127.0.0.1", "localhost"],
   experimental: {
     viewTransition: true,
   },

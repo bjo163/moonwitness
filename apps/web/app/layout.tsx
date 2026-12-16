@@ -1,5 +1,12 @@
 import { Suspense } from "react"
-import { JetBrains_Mono, Geist, Amiri } from "next/font/google"
+import {
+  JetBrains_Mono,
+  Geist,
+  Amiri,
+  Orbitron,
+  IBM_Plex_Mono,
+  Inter,
+} from "next/font/google"
 
 import "@workspace/ui/globals.css"
 import { WebNavbar, Taskbar, PwaRegister } from "../components/shell"
@@ -25,6 +32,22 @@ const amiri = Amiri({
   subsets: ["arabic"],
   weight: ["400", "700"],
   variable: "--font-arabic",
+})
+
+const orbitron = Orbitron({
+  subsets: ["latin"],
+  variable: "--font-display-face",
+})
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-numeric-face",
+})
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-interface-face",
 })
 
 export const viewport = {
@@ -58,7 +81,10 @@ export default function WebRootLayout({
         jetBrainsMono.variable,
         "font-sans",
         geist.variable,
-        amiri.variable
+        amiri.variable,
+        orbitron.variable,
+        ibmPlexMono.variable,
+        inter.variable
       )}
     >
       <head>

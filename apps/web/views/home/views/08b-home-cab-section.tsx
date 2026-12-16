@@ -1,4 +1,5 @@
 import React from "react"
+import { MissionSectionTag } from "@workspace/ui"
 import { OSCabGovernance } from "@views/home/components/os-cab-governance"
 
 export function HomeCabSection() {
@@ -10,9 +11,7 @@ export function HomeCabSection() {
       </div>
 
       <div className="mx-auto mb-8 w-full max-w-[1700px] px-6 sm:px-10">
-        <h2 className="font-mono text-[10px] font-black tracking-[0.3em] text-primary/50 uppercase">
-          [ SECTION 08B : CHANGE ADVISORY BOARD ]
-        </h2>
+        <MissionSectionTag index="08B" name="CHANGE ADVISORY BOARD" />
       </div>
       <div className="mx-auto w-full max-w-[1700px] px-6 sm:px-10">
         <OSCabGovernance />

@@ -1,12 +1,11 @@
 import React from "react"
+import { MissionSectionTag } from "@workspace/ui"
 
 export function HomeFooterSection() {
   return (
     <section id="footer" className="relative bg-card py-20">
       <div className="mx-auto mb-12 flex w-full max-w-[1700px] justify-center px-6 sm:px-10">
-        <h2 className="font-mono text-[10px] font-black tracking-[0.3em] text-primary/50 uppercase">
-          [ SECTION 08 : SYSTEM FOOTER ]
-        </h2>
+        <MissionSectionTag index="08" name="SYSTEM FOOTER" />
       </div>
       <div className="mx-auto flex w-full max-w-[1700px] flex-col items-center justify-center px-6 text-center sm:px-10">
         <h2 className="mb-4 font-mono text-3xl font-black tracking-widest text-primary uppercase">

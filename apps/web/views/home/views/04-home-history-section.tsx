@@ -1,4 +1,5 @@
 import React from "react"
+import { MissionSectionTag } from "@workspace/ui"
 import { OSHistoricalIntelligence } from "@views/home/components/os-historical-intelligence"
 import { OSPropheticTimeline } from "@views/home/components/os-prophetic-timeline"
 
@@ -9,9 +10,7 @@ export function HomeHistorySection() {
       className="relative flex min-h-screen flex-col gap-10 py-20"
     >
       <div className="mx-auto mb-4 w-full max-w-[1700px] px-6 sm:px-10">
-        <h2 className="font-mono text-[10px] font-black tracking-[0.3em] text-primary/50 uppercase">
-          [ SECTION 04 : HISTORICAL INTELLIGENCE ]
-        </h2>
+        <MissionSectionTag index="04" name="HISTORICAL INTELLIGENCE" />
       </div>
       <div className="mx-auto w-full max-w-[1700px] px-6 sm:px-10">
         <OSHistoricalIntelligence />
