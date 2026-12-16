@@ -1,0 +1,267 @@
+{
+  "packet_type": "feature_packet",
+  "packet_id": "blueprint-rebuild",
+  "status": "IDEA",
+  "title": "Blueprint rebuild",
+  "created_at": "2026-12-16T10:52:18.052Z",
+  "approval": null,
+  "projects": [
+    {
+      "code": "MOONWITNESS",
+      "title": "MOONWITNESS",
+      "status": "IDEA"
+    }
+  ],
+  "milestones": [
+    {
+      "code": "M1",
+      "project_code": "MOONWITNESS",
+      "title": "First milestone",
+      "status": "IDEA"
+    }
+  ],
+  "todos": [
+    {
+      "code": "T1",
+      "title": "Retoken the semantic palette to the blueprint",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "AGENTS.md",
+      "action_type": "modify",
+      "evidence_required": "bun run audit:rules",
+      "validation": "bun run audit:rules",
+      "depends_on": [],
+      "source_checks": [],
+      "created_at": "2026-12-16T10:53:10.330Z",
+      "last_verified_at": "2026-12-16T14:04:23.292Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run audit:rules",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      },
+      "updated_at": "2026-12-16T14:04:23.291Z"
+    },
+    {
+      "code": "T2",
+      "title": "Load the four blueprint fonts",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "AGENTS.md",
+      "action_type": "modify",
+      "evidence_required": "bun run audit:rules",
+      "validation": "bun run typecheck",
+      "depends_on": [
+        "T1"
+      ],
+      "source_checks": [],
+      "created_at": "2026-12-16T10:53:10.611Z",
+      "last_verified_at": "2026-12-16T14:04:23.988Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run typecheck",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      },
+      "updated_at": "2026-12-16T14:04:23.987Z"
+    },
+    {
+      "code": "T3",
+      "title": "Build the eight card archetypes and the HUD primitives",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "AGENTS.md",
+      "action_type": "modify",
+      "evidence_required": "bun run audit:rules",
+      "validation": "bun run typecheck",
+      "depends_on": [
+        "T2"
+      ],
+      "source_checks": [],
+      "created_at": "2026-12-16T10:53:10.916Z",
+      "last_verified_at": "2026-12-16T14:04:24.662Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run typecheck",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      },
+      "updated_at": "2026-12-16T14:04:24.661Z"
+    },
+    {
+      "code": "T4",
+      "title": "Rebuild the shell as a HUD topbar and status strip",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "AGENTS.md",
+      "action_type": "modify",
+      "evidence_required": "bun run audit:rules",
+      "validation": "bun run typecheck",
+      "depends_on": [
+        "T3"
+      ],
+      "source_checks": [],
+      "created_at": "2026-12-16T10:53:11.133Z",
+      "last_verified_at": "2026-12-16T14:04:25.594Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run typecheck",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      },
+      "updated_at": "2026-12-16T14:04:25.593Z"
+    },
+    {
+      "code": "T5",
+      "title": "Rewrite the mission UI specification and relax the audit rules",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "AGENTS.md",
+      "action_type": "modify",
+      "evidence_required": "bun run audit:rules",
+      "validation": "bun run audit:rules",
+      "depends_on": [
+        "T4"
+      ],
+      "source_checks": [],
+      "created_at": "2026-12-16T10:53:11.391Z",
+      "last_verified_at": "2026-12-16T14:04:27.187Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run audit:rules",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      },
+      "updated_at": "2026-12-16T14:04:27.186Z"
+    },
+    {
+      "code": "T6",
+      "title": "Activate the blueprint home view and optimise the hero assets",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "AGENTS.md",
+      "action_type": "modify",
+      "evidence_required": "bun run audit:rules",
+      "validation": "bun run typecheck",
+      "depends_on": [],
+      "source_checks": [],
+      "created_at": "2026-12-16T16:22:17.211Z",
+      "last_verified_at": "2026-12-16T16:24:03.530Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run typecheck",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      },
+      "updated_at": "2026-12-16T16:24:03.529Z"
+    },
+    {
+      "code": "T7",
+      "title": "Publish the shared mission layout templates and section chrome",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "AGENTS.md",
+      "action_type": "modify",
+      "evidence_required": "bun run audit:rules",
+      "validation": "bun run audit:rules",
+      "depends_on": [
+        "T6"
+      ],
+      "source_checks": [],
+      "created_at": "2026-12-16T16:22:17.653Z",
+      "last_verified_at": "2026-12-16T16:24:06.043Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run audit:rules",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      },
+      "updated_at": "2026-12-16T16:24:06.042Z"
+    },
+    {
+      "code": "T8",
+      "title": "Unify the section chrome and drop the duplicate home view",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "AGENTS.md",
+      "action_type": "modify",
+      "evidence_required": "bun run audit:rules",
+      "validation": "bun run test",
+      "depends_on": [],
+      "source_checks": [],
+      "created_at": "2026-12-16T16:35:41.272Z",
+      "last_verified_at": "2026-12-16T16:36:01.570Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run test",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      },
+      "updated_at": "2026-12-16T16:36:01.569Z"
+    }
+  ]
+}

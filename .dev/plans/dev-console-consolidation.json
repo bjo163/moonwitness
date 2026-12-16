@@ -1,0 +1,142 @@
+{
+  "packet_type": "feature_packet",
+  "packet_id": "dev-console-consolidation",
+  "status": "COMPLETED",
+  "title": "Dev console consolidation",
+  "created_at": "2026-12-16T18:51:32.174Z",
+  "approval": null,
+  "projects": [
+    {
+      "code": "MOONWITNESS",
+      "title": "MOONWITNESS",
+      "status": "COMPLETED"
+    }
+  ],
+  "milestones": [
+    {
+      "code": "M1",
+      "project_code": "MOONWITNESS",
+      "title": "First milestone",
+      "status": "COMPLETED"
+    }
+  ],
+  "todos": [
+    {
+      "code": "T1",
+      "title": "Publish the shadcn dev console as the single console UI",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "AGENTS.md",
+      "action_type": "modify",
+      "evidence_required": "bun run audit:rules",
+      "validation": "bun run typecheck",
+      "depends_on": [],
+      "source_checks": [],
+      "created_at": "2026-12-16T18:51:39.665Z",
+      "last_verified_at": "2026-12-16T18:52:51.874Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run typecheck",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      },
+      "updated_at": "2026-12-16T18:52:51.873Z"
+    },
+    {
+      "code": "T2",
+      "title": "Make the observatory API-only and proxy every read from the console",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "AGENTS.md",
+      "action_type": "modify",
+      "evidence_required": "bun run audit:rules",
+      "validation": "bun run contracts:verify",
+      "depends_on": [],
+      "source_checks": [],
+      "created_at": "2026-12-16T18:51:39.951Z",
+      "last_verified_at": "2026-12-16T18:53:07.268Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run contracts:verify",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      },
+      "updated_at": "2026-12-16T18:53:07.267Z"
+    },
+    {
+      "code": "T3",
+      "title": "Serialise the Next.js build so the workspace gate stops exhausting memory",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "AGENTS.md",
+      "action_type": "modify",
+      "evidence_required": "bun run audit:rules",
+      "validation": "bun run build",
+      "depends_on": [],
+      "source_checks": [],
+      "created_at": "2026-12-16T18:51:40.328Z",
+      "last_verified_at": "2026-12-16T18:55:12.502Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run build",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      },
+      "updated_at": "2026-12-16T18:55:12.501Z"
+    },
+    {
+      "code": "T4",
+      "title": "Add the missing fleet graph proxy route and the session timeout budget",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "AGENTS.md",
+      "action_type": "modify",
+      "evidence_required": "bun run audit:rules",
+      "validation": "bun run test",
+      "depends_on": [],
+      "source_checks": [],
+      "created_at": "2026-12-16T18:51:40.743Z",
+      "last_verified_at": "2026-12-16T18:56:04.314Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run test",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      },
+      "updated_at": "2026-12-16T18:56:04.313Z"
+    }
+  ],
+  "closed_at": "2026-12-16T19:00:41.615Z"
+}

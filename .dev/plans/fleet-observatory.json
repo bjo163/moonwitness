@@ -1,0 +1,275 @@
+{
+  "packet_type": "feature_packet",
+  "packet_id": "fleet-observatory",
+  "status": "COMPLETED",
+  "title": "Fleet observatory",
+  "created_at": "2026-12-16T04:09:37.930Z",
+  "approval": null,
+  "projects": [
+    {
+      "code": "MOONWITNESS",
+      "title": "MOONWITNESS",
+      "status": "COMPLETED"
+    }
+  ],
+  "milestones": [
+    {
+      "code": "M1",
+      "project_code": "MOONWITNESS",
+      "title": "First milestone",
+      "status": "COMPLETED"
+    }
+  ],
+  "todos": [
+    {
+      "code": "FO-001",
+      "title": "Add the agent telemetry contract to @moon/protocol",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "packages/moon-protocol/src/contracts/agent-telemetry.ts",
+      "action_type": "modify",
+      "evidence_required": "`packages/moon-protocol/src/contracts/agent-telemetry.ts` — 15 Zod schemas:",
+      "validation": "bun run contracts:verify",
+      "depends_on": [],
+      "source_checks": [],
+      "imported_from": "evolution-report",
+      "priority": "P0",
+      "category": "Architecture",
+      "updated_at": "2026-12-16T04:33:12.114Z",
+      "last_verified_at": "2026-12-16T04:33:12.114Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run contracts:verify",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      }
+    },
+    {
+      "code": "FO-002",
+      "title": "Build the harness session readers",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "packages/moon-fleet-observatory/src/collectors/",
+      "action_type": "modify",
+      "evidence_required": "`packages/moon-fleet-observatory/src/collectors/shared.ts` — the normalized",
+      "validation": "bun run typecheck",
+      "depends_on": [],
+      "source_checks": [],
+      "imported_from": "evolution-report",
+      "priority": "P0",
+      "category": "Architecture",
+      "updated_at": "2026-12-16T04:34:18.588Z",
+      "last_verified_at": "2026-12-16T04:34:18.588Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run typecheck",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      }
+    },
+    {
+      "code": "FO-003",
+      "title": "Resolve the session lineage across four harnesses",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "packages/moon-fleet-observatory/src/collectors/readers-jsonl.ts",
+      "action_type": "modify",
+      "evidence_required": "`readers-jsonl.ts` — the Claude Code parent is read from the",
+      "validation": "bun run test:scripts",
+      "depends_on": [],
+      "source_checks": [],
+      "imported_from": "evolution-report",
+      "priority": "P0",
+      "category": "Architecture",
+      "updated_at": "2026-12-16T04:34:22.652Z",
+      "last_verified_at": "2026-12-16T04:34:22.652Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run test:scripts",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      }
+    },
+    {
+      "code": "FO-004",
+      "title": "Serve the observatory on the canonical Fastify transport",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "packages/moon-fleet-observatory/src/routes.ts",
+      "action_type": "modify",
+      "evidence_required": "`packages/moon-fleet-observatory/src/routes.ts` — `/api/fleet`,",
+      "validation": "bun run test:scripts",
+      "depends_on": [],
+      "source_checks": [],
+      "imported_from": "evolution-report",
+      "priority": "P0",
+      "category": "Architecture",
+      "updated_at": "2026-12-16T04:34:26.735Z",
+      "last_verified_at": "2026-12-16T04:34:26.736Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run test:scripts",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      }
+    },
+    {
+      "code": "FO-005",
+      "title": "Render the fleet view on the shared design tokens",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "packages/moon-fleet-observatory/src/assets/",
+      "action_type": "modify",
+      "evidence_required": "`src/assets/observatory.css` — hairline rules, tabular monospace numerals, a",
+      "validation": "bun run audit:rules",
+      "depends_on": [],
+      "source_checks": [],
+      "imported_from": "evolution-report",
+      "priority": "P0",
+      "category": "Documentation",
+      "updated_at": "2026-12-16T04:34:56.943Z",
+      "last_verified_at": "2026-12-16T04:34:56.944Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run audit:rules",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      }
+    },
+    {
+      "code": "FO-006",
+      "title": "Register the observatory in the governance registries",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": ".agents/registry/agents.json",
+      "action_type": "modify",
+      "evidence_required": "`.agents/registry/agents.json` — `agent.observatory.fleet`, scope",
+      "validation": "bun run governance:validate",
+      "depends_on": [],
+      "source_checks": [],
+      "imported_from": "evolution-report",
+      "priority": "P1",
+      "category": "Documentation",
+      "updated_at": "2026-12-16T04:34:57.173Z",
+      "last_verified_at": "2026-12-16T04:34:57.173Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run governance:validate",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      }
+    },
+    {
+      "code": "FO-007",
+      "title": "Ship the observatory as a standalone executable",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "packages/moon-fleet-observatory/src/entry.ts",
+      "action_type": "modify",
+      "evidence_required": "`packages/moon-fleet-observatory/src/entry.ts` — the address resolution, the",
+      "validation": "bun run build",
+      "depends_on": [],
+      "source_checks": [],
+      "imported_from": "evolution-report",
+      "priority": "P1",
+      "category": "Infrastructure",
+      "updated_at": "2026-12-16T04:35:11.514Z",
+      "last_verified_at": "2026-12-16T04:35:11.515Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run build",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      }
+    },
+    {
+      "code": "FO-008",
+      "title": "Repair the test suite after the lifecycle refactor",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "cli/tests/",
+      "action_type": "modify",
+      "evidence_required": "`cli/tests/dev-dashboard-server.test.ts` — rewritten against the Fastify",
+      "validation": "bun run test:scripts",
+      "depends_on": [],
+      "source_checks": [],
+      "imported_from": "evolution-report",
+      "priority": "P0",
+      "category": "Bug",
+      "updated_at": "2026-12-16T04:35:15.740Z",
+      "last_verified_at": "2026-12-16T04:35:15.740Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run test:scripts",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      }
+    }
+  ],
+  "imported_from": "evolution-report",
+  "closed_at": "2026-12-16T04:38:17.750Z"
+}

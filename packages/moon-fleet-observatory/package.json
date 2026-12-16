@@ -1,0 +1,47 @@
+{
+  "name": "@moon/fleet-observatory",
+  "version": "0.1.0",
+  "description": "Read-only development state server for the local coding-agent fleet and the development plan",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./plan": {
+      "types": "./dist/plan/index.d.ts",
+      "default": "./dist/plan/index.js"
+    },
+    "./collectors": {
+      "types": "./dist/collectors/index.d.ts",
+      "default": "./dist/collectors/index.js"
+    },
+    "./routes": {
+      "types": "./dist/routes.d.ts",
+      "default": "./dist/routes.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "build:exe": "bun build --compile src/entry.ts --outfile ../../dist/moonwitness-agents.exe --windows-hide-console --windows-title \"MoonWitness Fleet State Server\"",
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "audit:rules": "node ../../scripts/audit-rules.mjs"
+  },
+  "dependencies": {
+    "@moon/protocol": "workspace:*",
+    "fastify": "^5.12.1",
+    "zod": "^3.25.67"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.2",
+    "tsx": "^4.7.0",
+    "typescript": "^5.5.4"
+  }
+}

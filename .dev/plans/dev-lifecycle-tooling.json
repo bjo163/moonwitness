@@ -1,0 +1,231 @@
+{
+  "packet_type": "feature_packet",
+  "packet_id": "dev-lifecycle-tooling",
+  "status": "IDEA",
+  "title": "Dev lifecycle tooling",
+  "created_at": "2026-12-16T00:33:26.540Z",
+  "approval": null,
+  "projects": [
+    {
+      "code": "MOONWITNESS",
+      "title": "MOONWITNESS",
+      "status": "IDEA"
+    }
+  ],
+  "milestones": [
+    {
+      "code": "M1",
+      "project_code": "MOONWITNESS",
+      "title": "First milestone",
+      "status": "IDEA"
+    }
+  ],
+  "todos": [
+    {
+      "code": "T1",
+      "title": "Extract canonical packet contract into tools/packet-schema.mjs",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "AGENTS.md",
+      "action_type": "modify",
+      "evidence_required": "bun run audit:rules",
+      "validation": "bun run prompt:validate",
+      "depends_on": [],
+      "source_checks": [],
+      "created_at": "2026-12-16T00:33:35.468Z",
+      "last_verified_at": "2026-12-16T00:33:45.697Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run prompt:validate",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      }
+    },
+    {
+      "code": "T2",
+      "title": "Make the packet validator directory configurable",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "AGENTS.md",
+      "action_type": "modify",
+      "evidence_required": "bun run audit:rules",
+      "validation": "bun run prompt:validate",
+      "depends_on": [
+        "T1"
+      ],
+      "source_checks": [],
+      "created_at": "2026-12-16T00:33:35.853Z",
+      "last_verified_at": "2026-12-16T00:33:48.186Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run prompt:validate",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      }
+    },
+    {
+      "code": "T3",
+      "title": "Implement the dev lifecycle CLI modules",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "AGENTS.md",
+      "action_type": "modify",
+      "evidence_required": "bun run audit:rules",
+      "validation": "bun run test:scripts",
+      "depends_on": [
+        "T2"
+      ],
+      "source_checks": [],
+      "created_at": "2026-12-16T00:33:36.188Z",
+      "last_verified_at": "2026-12-16T00:33:59.482Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run test:scripts",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      }
+    },
+    {
+      "code": "T4",
+      "title": "Register the skill and agent in the governance registries",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "AGENTS.md",
+      "action_type": "modify",
+      "evidence_required": "bun run audit:rules",
+      "validation": "bun run governance:validate",
+      "depends_on": [
+        "T3"
+      ],
+      "source_checks": [],
+      "created_at": "2026-12-16T00:33:36.658Z",
+      "last_verified_at": "2026-12-16T00:34:01.024Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run governance:validate",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      }
+    },
+    {
+      "code": "T5",
+      "title": "Build the dev lifecycle CLI with verified task closure",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "AGENTS.md",
+      "action_type": "modify",
+      "evidence_required": "bun run audit:rules",
+      "validation": "bun run test:scripts",
+      "depends_on": [],
+      "source_checks": [],
+      "created_at": "2026-12-16T01:10:27.540Z",
+      "last_verified_at": "2026-12-16T01:13:19.521Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run test:scripts",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      }
+    },
+    {
+      "code": "T6",
+      "title": "Build the local dashboard serving HTML and agent JSON",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "AGENTS.md",
+      "action_type": "modify",
+      "evidence_required": "bun run audit:rules",
+      "validation": "bun run test:scripts",
+      "depends_on": [
+        "T5"
+      ],
+      "source_checks": [],
+      "created_at": "2026-12-16T01:10:27.737Z",
+      "last_verified_at": "2026-12-16T01:13:29.894Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run test:scripts",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      }
+    },
+    {
+      "code": "T7",
+      "title": "Migrate the repository toolchain from pnpm to bun",
+      "project_code": "MOONWITNESS",
+      "milestone_code": "M1",
+      "status": "COMPLETED",
+      "actor_id": "agent.development.orchestrator",
+      "skill_name": "skill.development.task-lifecycle",
+      "target_file": "AGENTS.md",
+      "action_type": "modify",
+      "evidence_required": "bun run audit:rules",
+      "validation": "bun run verify:foundation",
+      "depends_on": [
+        "T6"
+      ],
+      "source_checks": [],
+      "created_at": "2026-12-16T01:10:27.950Z",
+      "last_verified_at": "2026-12-16T01:14:28.535Z",
+      "last_verification": {
+        "passed": true,
+        "evidence": [
+          {
+            "kind": "command",
+            "id": "bun run verify:foundation",
+            "passed": true,
+            "detail": "exit 0"
+          }
+        ]
+      }
+    }
+  ]
+}
