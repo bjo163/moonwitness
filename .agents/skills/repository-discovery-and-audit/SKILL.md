@@ -15,8 +15,8 @@ Provides procedural guidelines for discovering monorepo components, mapping pack
    - Inspect package manifests across `apps/*` and `packages/*`.
    - Run dependency impact and topology analyzers:
      ```bash
-     pnpm repo:map
-     pnpm repo:impact
+     bun run repo:map
+     bun run repo:impact
      ```
 
 2. **Audit Architectural Boundaries**:
@@ -25,7 +25,7 @@ Provides procedural guidelines for discovering monorepo components, mapping pack
      - Ensure single entrypoint `src/index.ts` with zero illegal deep imports across package boundaries.
    - Run umbrella architectural audits:
      ```bash
-     pnpm audit:umbrella:validate
+     bun run audit:umbrella:validate
      ```
 
 3. **Check Polyglot Cleanliness**:

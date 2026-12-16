@@ -36,10 +36,10 @@ Governs pure mathematical astronomical calculations across `@moon/compute` (Type
 
 ```bash
 # Run unit tests for TypeScript celestial computation
-pnpm --filter=@moon/compute test
+bun run --filter @moon/compute test
 
 # Run astronomical precision tests
-pnpm test packages/moon-compute
+bun run test packages/moon-compute
 
 # Run Python celestial engine tests via uv
 cd services/celestial-engine

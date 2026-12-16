@@ -36,17 +36,17 @@ All schema changes must flow through versioned migration definitions:
 
 ```bash
 # Check database migration status
-pnpm --filter=api db:sync-status
+bun run --filter api db:sync-status
 
 # Apply forward migrations to target database
-pnpm --filter=api db:sync-up
+bun run --filter api db:sync-up
 
 # Roll back most recent migration
-pnpm --filter=api db:sync-down
+bun run --filter api db:sync-down
 
 # Seed baseline database data
-pnpm --filter=api db:seed
-pnpm --filter=api db:demo
+bun run --filter api db:seed
+bun run --filter api db:demo
 ```
 
 ## ORM Verification Checklist

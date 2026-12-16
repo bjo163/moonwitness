@@ -40,6 +40,7 @@ const services = [
   { id: "api", title: "MW-API [Port 4000]", file: "dev-api.cmd", desc: "API Backend (Node.js)", url: "http://localhost:4000" },
   { id: "command-center", title: "MW-COMMAND-CENTER [Port 3001]", file: "dev-command-center.cmd", desc: "Command Center", url: "http://localhost:3001" },
   { id: "web", title: "MW-WEB [Port 3000]", file: "dev-web.cmd", desc: "Public Web Portal", url: "http://localhost:3000" },
+  { id: "dev-console", title: "MW-DEV-CONSOLE [Port 3002]", file: "dev-dev-console.cmd", desc: "Development Console", url: "http://localhost:3002" },
 ]
 
 for (const svc of services) {
@@ -59,5 +60,5 @@ for (const svc of services) {
   console.log(`  * ${svc.desc.padEnd(18)} : ${svc.url}`)
 }
 console.log("\nNote: Each service is running in its own separate Windows CMD window.")
-console.log("To stop all services and free ports, run: pnpm win:dev:down")
+console.log("To stop all services and free ports, run: bun run win:dev:down")
 console.log("=================================================================")

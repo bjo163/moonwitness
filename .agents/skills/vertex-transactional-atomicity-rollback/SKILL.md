@@ -68,5 +68,5 @@ for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
 
 ## Verification Command
 ```bash
-pnpm --filter=@moon/orm test
+bun run --filter @moon/orm test
 ```

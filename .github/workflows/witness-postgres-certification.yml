@@ -80,10 +80,10 @@ jobs:
           COMMON_ENV="-e CI=true -e NODE_ENV=production -e JWT_SECRET=$JWT_SECRET -e BOOTSTRAP_ADMIN_EMAIL=$BOOTSTRAP_ADMIN_EMAIL -e BOOTSTRAP_ADMIN_PASSWORD=$BOOTSTRAP_ADMIN_PASSWORD -e DATABASE_URL=postgres://postgres:postgres@postgres:5432/$CERT_DB -e TEST_DATABASE_URL=postgres://postgres:postgres@postgres:5432/$CERT_DB"
 
           docker run --rm --network "$CERT_NETWORK" $COMMON_ENV "$CERT_IMAGE" \
-            sh -lc 'pnpm --filter api db:install'
+            sh -lc 'bun run --filter api db:install'
 
           docker run --rm --network "$CERT_NETWORK" $COMMON_ENV "$CERT_IMAGE" \
-            sh -lc 'pnpm --filter api db:verify'
+            sh -lc 'bun run --filter api db:verify'
 
       - name: Witness relation and PostgreSQL graph certification
         shell: bash
@@ -99,7 +99,7 @@ jobs:
             -e DATABASE_URL="postgres://postgres:postgres@postgres:5432/$CERT_DB" \
             -e TEST_DATABASE_URL="postgres://postgres:postgres@postgres:5432/$CERT_DB" \
             "$CERT_IMAGE" \
-            sh -lc 'pnpm --filter api certify:witness-graph-pg'
+            sh -lc 'bun run --filter api certify:witness-graph-pg'
 
       - name: Backup and restore smoke
         shell: bash
@@ -158,7 +158,7 @@ jobs:
           set -euo pipefail
           COMMON_ENV="-e CI=true -e NODE_ENV=production -e JWT_SECRET=$JWT_SECRET -e BOOTSTRAP_ADMIN_EMAIL=$BOOTSTRAP_ADMIN_EMAIL -e BOOTSTRAP_ADMIN_PASSWORD=$BOOTSTRAP_ADMIN_PASSWORD -e DATABASE_URL=postgres://postgres:postgres@postgres:5432/$CERT_DB -e TEST_DATABASE_URL=postgres://postgres:postgres@postgres:5432/$CERT_DB"
           docker run --rm $COMMON_ENV "$CERT_IMAGE" sh -lc \
-            'pnpm audit:rules && NODE_ENV=test pnpm test && pnpm typecheck'
+            'bun run audit:rules && NODE_ENV=test bun run test && bun run typecheck'
 
       - name: Capture sanitized diagnostics on failure
         if: failure()

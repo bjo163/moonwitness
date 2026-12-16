@@ -4,5 +4,5 @@ cd /d "%~dp0..\..\apps\web"
 echo =================================================================
 echo   MOONWITNESS OS - PUBLIC WEB PORTAL [http://localhost:3000]
 echo =================================================================
-call pnpm.cmd dev
+call bun run dev
 if errorlevel 1 pause

@@ -5,7 +5,7 @@ These files are indexes for repository governance entities. Canonical behavior r
 Validate with:
 
 ```text
-pnpm governance:validate
+bun run governance:validate
 ```
 
 The validator is fail-closed and does not auto-repair.

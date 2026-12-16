@@ -62,12 +62,12 @@
   ],
   "test_path_pattern": "(?:\\.test|\\.spec)\\.[cm]?[jt]sx?$|(^|/)(fixtures?|seeds?)(/|$)",
   "workflow_required_signals": [
-    "pnpm install --frozen-lockfile",
-    "pnpm audit:rules",
+    "bun install --frozen-lockfile",
+    "bun run audit:rules",
     "UMBRELLA v6 Evidence",
-    "pnpm test",
-    "pnpm typecheck",
-    "pnpm build"
+    "bun run test",
+    "bun run typecheck",
+    "bun run build"
   ],
   "certification_required_signals": [
     "db:install",

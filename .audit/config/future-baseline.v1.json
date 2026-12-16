@@ -7,7 +7,7 @@
     "https://github.com/actions/checkout/releases",
     "https://github.com/actions/setup-node/releases",
     "https://github.com/actions/github-script/releases",
-    "https://github.com/pnpm/action-setup/releases"
+    "https://github.com/oven-sh/setup-bun/releases"
   ],
   "node": {
     "production_supported_majors": [22, 24],
@@ -21,7 +21,7 @@
       "actions/checkout": 5,
       "actions/setup-node": 5,
       "actions/github-script": 8,
-      "pnpm/action-setup": 6,
+      "oven-sh/setup-bun": 2,
       "actions/cache": 5,
       "actions/upload-artifact": 6
     },
@@ -29,7 +29,7 @@
       "actions/checkout": 7,
       "actions/setup-node": 6,
       "actions/github-script": 9,
-      "pnpm/action-setup": 6,
+      "oven-sh/setup-bun": 2,
       "actions/cache": 5,
       "actions/upload-artifact": 7
     }

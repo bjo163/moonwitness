@@ -47,15 +47,15 @@
     "max_file_bytes": 1048576,
     "exclude_patterns": [
       "(^|/)(node_modules|dist|build|coverage|\\.next|\\.turbo)(/|$)",
-      "(^|/)pnpm-lock\\.yaml$",
+      "(^|/)bun\\.lock$",
       "(^|/)scripts/umbrella-hygiene\\.test\\.mjs$"
     ]
   },
   "root_allow_patterns": [
     "^\\.[A-Za-z0-9_.-]+$",
     "^[A-Z][A-Z0-9_.-]*\\.md$",
-    "^(package|tsconfig|turbo|pnpm-workspace)\\.(json|yaml|yml)$",
-    "^pnpm-lock\\.yaml$",
+    "^(package|tsconfig|turbo)\\.(json|yaml|yml)$",
+    "^bun\\.lock$",
     "^docker-compose\\.(yml|yaml)$",
     "^Dockerfile$",
     "^LICENSE(?:\\..*)?$"

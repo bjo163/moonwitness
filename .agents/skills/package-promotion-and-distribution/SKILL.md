@@ -14,9 +14,9 @@ Provides standardized runbooks for promoting packages from the internal monorepo
 ```text
 <package-root>/
 ├── .gitignore               # node_modules/, dist/
-├── .gitlab-ci.yml           # Node LTS, pnpm, verify stage
-├── package.json             # ESM, NodeNext, types/import exports, pnpm scripts
-├── pnpm-lock.yaml           # Generated via pnpm install
+├── .gitlab-ci.yml           # Node LTS, bun, verify stage
+├── package.json             # ESM, NodeNext, types/import exports, bun run scripts
+├── bun.lock                 # Generated via bun install
 ├── README.md                # Boundary number, description, canonical sync instructions
 ├── scripts/
 │   └── sync-canonical.mjs   # Synchronizes from canonical monorepo source
@@ -36,13 +36,13 @@ Provides standardized runbooks for promoting packages from the internal monorepo
 2. **Configure Standalone Manifest**:
    - Scope: `@arsybelovedlabs/moonwitness-<boundary-name>`
    - Type: `"module"`
-   - Package manager: `"pnpm"`
+   - Package manager: `"bun"`
    - Scripts: `"build"`, `"typecheck"`, `"test"`, `"sync:canonical"`.
 3. **Execute Local Validation Gates**:
-   - `pnpm install` (generate deterministic lockfile)
-   - `pnpm typecheck` (`tsc --noEmit`)
-   - `pnpm build` (`tsc -p tsconfig.build.json`)
-   - `pnpm test` (`node --test tests/contract.test.mjs`)
+   - `bun install` (generate deterministic lockfile)
+   - `bun run typecheck` (`tsc --noEmit`)
+   - `bun run build` (`tsc -p tsconfig.build.json`)
+   - `bun run test` (`node --test tests/contract.test.mjs`)
 4. **Git Remote & Release Tagging**:
    - Initialize git repo (`git init -b main`).
    - Add remote target URL.

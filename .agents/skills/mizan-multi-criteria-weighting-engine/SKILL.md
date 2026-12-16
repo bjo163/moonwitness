@@ -51,5 +51,5 @@ interface MizanMethodProfile {
 
 ## Verification Command
 ```bash
-pnpm --filter=@moon/mizan test
+bun run --filter @moon/mizan test
 ```

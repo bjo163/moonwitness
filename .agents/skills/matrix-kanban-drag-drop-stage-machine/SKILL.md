@@ -62,5 +62,5 @@ export function ModelKanbanBoard({
 
 ## Verification Command
 ```bash
-pnpm --filter=@workspace/ui test
+bun run --filter @workspace/ui test
 ```

@@ -50,13 +50,13 @@ Governs backend HTTP transport, Fastify adapters, declarative route builders, re
 
 ```bash
 # Start backend API service in development
-pnpm dev:api
+bun run dev:api
 
 # Run server route and adapter tests
 vitest run packages/moon-server
 
 # Validate server boundary tests
-pnpm test packages/moon-server/tests
+bun run test packages/moon-server/tests
 ```
 
 ## Review Checklist

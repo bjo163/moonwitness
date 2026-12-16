@@ -1,0 +1,7 @@
+#!/bin/sh
+# Pre-commit gate.
+#
+# Runs the fast repository checks against the staged files. Blocking checks
+# protect the repository contract; advisory checks report without refusing the
+# commit.
+exec node "$(git rev-parse --show-toplevel)/cli/dev/hooks/run.mjs" pre-commit

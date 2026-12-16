@@ -36,8 +36,8 @@ Mitigation modes:
 
 ```bash
 # Test prayer calculation for Jakarta (-6.1754, 106.8272, UTC+7)
-pnpm --filter=@moon/compute exec tsx -e 'import { calculatePrayerTimes } from "./src/prayer-times"; console.log(calculatePrayerTimes({ lat: -6.1754, lon: 106.8272, timezone: 7, date: new Date() }))'
+bunx --filter @moon/compute tsx -e 'import { calculatePrayerTimes } from "./src/prayer-times"; console.log(calculatePrayerTimes({ lat: -6.1754, lon: 106.8272, timezone: 7, date: new Date() }))'
 
 # Run prayer time unit tests
-pnpm test packages/moon-compute/tests/prayer-times.test.ts
+bun run test packages/moon-compute/tests/prayer-times.test.ts
 ```

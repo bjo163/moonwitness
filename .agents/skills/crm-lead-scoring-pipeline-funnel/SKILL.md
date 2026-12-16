@@ -36,5 +36,5 @@ Factors $f_k$:
 
 ## Verification Command
 ```bash
-pnpm --filter=@moon/crm test
+bun run --filter @moon/crm test
 ```

@@ -111,7 +111,7 @@ function programmaticQuality(rootDir, files, workflowText, scoringConfig, config
 
 function reproducibility(rootDir, files, workflowText, scoringConfig, config) {
   const pkg = JSON.parse(read(rootDir, "package.json") || "{}")
-  const installMatches = [...workflowText.matchAll(/pnpm install[^\n]*/g)].map((match) => match[0])
+  const installMatches = [...workflowText.matchAll(/bun install[^\n]*/g)].map((match) => match[0])
   const frozenScore = ratioScore(installMatches.filter((line) => line.includes("--frozen-lockfile")).length, installMatches.length)
   const nodePins = [...workflowText.matchAll(/node-version:\s*([^\s#]+)/g)].map((match) => nodeVersionPinScore(match[1]))
   const actions = actionUses(workflowText)
@@ -126,9 +126,12 @@ function reproducibility(rootDir, files, workflowText, scoringConfig, config) {
   const certification = read(rootDir, ".github/workflows/witness-postgres-certification.yml")
   const certScore = ratioScore(config.certification_required_signals.filter((signal) => certification.toLowerCase().includes(signal.toLowerCase())).length, config.certification_required_signals.length)
 
+  const lockfileNames = ["bun.lock", "bun.lockb", "pnpm-lock.yaml", "package-lock.json", "yarn.lock"]
+  const hasLockfile = lockfileNames.some((name) => files.includes(name))
+
   const inputs = {
-    lockfile: known(files.includes("pnpm-lock.yaml") ? 100 : 0, files.includes("pnpm-lock.yaml") ? [] : ["LOCKFILE_MISSING"]),
-    package_manager_pin: known(/^pnpm@\d+\.\d+\.\d+$/.test(pkg.packageManager || "") ? 100 : 40),
+    lockfile: known(hasLockfile ? 100 : 0, hasLockfile ? [] : ["LOCKFILE_MISSING"]),
+    package_manager_pin: known(/^(bun|pnpm|npm|yarn)@\d+\.\d+\.\d+$/.test(pkg.packageManager || "") ? 100 : 40),
     frozen_install_ci: known(frozenScore),
     node_runtime_pin: known(nodePins.length ? nodePins.reduce((a, b) => a + b, 0) / nodePins.length : 0),
     container_pin: known(containerPin, containerPin < 100 ? ["CONTAINER_TAG_NOT_DIGEST_PINNED"] : []),

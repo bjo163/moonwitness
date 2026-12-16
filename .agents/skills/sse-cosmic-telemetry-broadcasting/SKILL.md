@@ -80,5 +80,5 @@ class TelemetryBroadcaster {
 
 ## Verification Command
 ```bash
-pnpm --filter=@moon/server exec tsx -e 'import { TelemetryStream } from "./src/telemetry"; console.log("SSE Telemetry Broadcaster Loaded")'
+bunx --filter @moon/server tsx -e 'import { TelemetryStream } from "./src/telemetry"; console.log("SSE Telemetry Broadcaster Loaded")'
 ```

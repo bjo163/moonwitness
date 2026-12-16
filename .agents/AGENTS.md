@@ -101,3 +101,48 @@ VISUAL DNA & ARCHITECTURE:
 | `ABORT` | `Cancel` |
 | `TRANSMIT` | `Post Comment` / `Submit` |
 | `SYNCHRONIZING` | `Loading` / `Updating` |
+
+---
+
+## 05 — DEVELOPMENT LIFECYCLE BRIEFING
+
+Development plans and tasks live under `.dev/`. They are managed with the
+development lifecycle commands, not with ad-hoc note files.
+
+At the start of a working session, read the bounded briefing before acting:
+
+```bash
+node cli/mw.mjs dev brief
+```
+
+The briefing is capped at 150 lines because agent context is small and every
+line is paid for on every task. It lists the active plan, the tasks whose
+dependencies are met, and the repository validation commands.
+
+A task closes only through verified evidence:
+
+```bash
+node cli/mw.mjs dev done <task_code>
+```
+
+The command runs the task's validation command and refuses the close when that
+command fails. Treat a refused close as a real failure, not as a formality.
+
+Plan files satisfy the canonical packet contract, so plan integrity is checked
+by the repository validator:
+
+```bash
+bun run prompt:validate:dev
+```
+
+A local console serves the same state for a human and for an agent:
+
+```bash
+bun run dev:console
+```
+
+The console lives in `apps/dev-console` and reads the development state from
+the fleet state server, so there is one console and one source of state. It
+shows the plan and the agents working on it in the same place.
+
+The governing skill is `development-task-lifecycle`.

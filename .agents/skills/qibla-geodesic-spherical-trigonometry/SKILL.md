@@ -38,8 +38,8 @@ where $R \approx 6371.0088\text{ km}$ (WGS-84 mean earth radius).
 
 ```bash
 # Verify Jakarta Qibla azimuth (expected ~295.2 degrees)
-pnpm --filter=@moon/compute exec tsx -e 'import { calculateQibla } from "./src/qibla"; console.log(calculateQibla(-6.1754, 106.8272))'
+bunx --filter @moon/compute tsx -e 'import { calculateQibla } from "./src/qibla"; console.log(calculateQibla(-6.1754, 106.8272))'
 
 # Run unit tests
-pnpm test packages/moon-compute/tests/qibla.test.ts
+bun run test packages/moon-compute/tests/qibla.test.ts
 ```

@@ -42,23 +42,23 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: pnpm/action-setup@f520eceda224fe1a4aed5a2a27a194379a409996 # v6
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
-          version: 10.33.4
+          bun-version: 1.4.5
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '22'
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+          cache: bun
+      - run: bun install --frozen-lockfile
       - name: Build Moon packages
-        run: pnpm --filter "@moon/*" build
-      - run: pnpm --filter=@moon/testing exec playwright install --with-deps chromium
+        run: bun run --filter "@moon/*" build
+      - run: bun run --filter=@moon/testing playwright install --with-deps chromium
       - name: Start public and admin portals
         shell: bash
         run: |
           BOOTSTRAP_ADMIN_EMAIL=playwright-admin@invalid.example \
           BOOTSTRAP_ADMIN_PASSWORD=playwright-admin-password \
-          pnpm dev:local > /tmp/moonwitness-stack.log 2>&1 &
+          bun run dev:local > /tmp/moonwitness-stack.log 2>&1 &
           for url in http://127.0.0.1:3000 http://127.0.0.1:3001 http://127.0.0.1:4000/health/ready; do
             for attempt in {1..60}; do curl --fail --silent "$url" >/dev/null && break; sleep 2; done
             curl --fail --silent "$url" >/dev/null
@@ -70,12 +70,12 @@ jobs:
           PLAYWRIGHT_CC_URL: http://127.0.0.1:3001
           PLAYWRIGHT_ADMIN_EMAIL: playwright-admin@invalid.example
           PLAYWRIGHT_ADMIN_PASSWORD: playwright-admin-password
-        run: pnpm test:e2e
+        run: bun run test:e2e
       - name: Capture runtime evidence
         if: always()
         run: |
           mkdir -p .audit/runtime
-          pnpm runtime:evidence > .audit/runtime/e2e-runtime-evidence.json || true
+          bun run runtime:evidence > .audit/runtime/e2e-runtime-evidence.json || true
       - name: Upload browser artifacts
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7

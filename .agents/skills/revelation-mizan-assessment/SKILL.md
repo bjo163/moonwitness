@@ -46,7 +46,7 @@ Human-in-the-loop Review Workflow (Draft → In Review → Evaluated → Certifi
 
 ```bash
 # Run Mizan engine unit tests
-pnpm test packages/moon-mizan
+bun run test packages/moon-mizan
 
 # Test cosmic adapter integration
 vitest run packages/moon-mizan/src/cosmic-adapter.test.ts

@@ -31,5 +31,5 @@ $$\text{DRAFT} \longrightarrow \text{CONFIRMED} \longrightarrow \text{ASSIGNED /
 
 ## Verification Command
 ```bash
-pnpm --filter=@moon/stock test
+bun run --filter @moon/stock test
 ```

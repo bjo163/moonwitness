@@ -47,5 +47,5 @@ $$h_{\text{apparent}} = h_{\text{true}} + \frac{R}{60^\circ}$$
 
 ## Verification Command
 ```bash
-pnpm --filter=@moon/compute exec tsx -e 'import { calculateHilalVisibility } from "./src/hilal"; console.log(calculateHilalVisibility({ lat: -6.2, lon: 106.8, date: new Date() }))'
+bunx --filter @moon/compute tsx -e 'import { calculateHilalVisibility } from "./src/hilal"; console.log(calculateHilalVisibility({ lat: -6.2, lon: 106.8, date: new Date() }))'
 ```

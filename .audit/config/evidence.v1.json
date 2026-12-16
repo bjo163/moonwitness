@@ -7,14 +7,14 @@
       "checks": [
         {"id":"root_build_script","type":"json_script","path":"package.json","script":"build"},
         {"id":"turbo_config","type":"file_exists","path":"turbo.json"},
-        {"id":"ci_build_job","type":"contains_all","path":".github/workflows/foundation-ci.yml","values":["name: Build","pnpm build"]}
+        {"id":"ci_build_job","type":"contains_all","path":".github/workflows/foundation-ci.yml","values":["name: Build","bun run build"]}
       ]
     },
     "test_contract": {
       "maps": [{"profile":"RawHealth","dimension":"tests"}],
       "checks": [
         {"id":"root_test_script","type":"json_script","path":"package.json","script":"test"},
-        {"id":"ci_test_job","type":"contains_all","path":".github/workflows/foundation-ci.yml","values":["name: Test","pnpm test"]}
+        {"id":"ci_test_job","type":"contains_all","path":".github/workflows/foundation-ci.yml","values":["name: Test","bun run test"]}
       ]
     },
     "config_contract": {

@@ -20,7 +20,7 @@ Governs the single source of truth for all API contracts between frontend and ba
 
 3. **Export & Verification Commands**:
    ```bash
-   pnpm contracts:verify
-   pnpm contracts:export
-   pnpm contracts:generate:python
+   bun run contracts:verify
+   bun run contracts:export
+   bun run contracts:generate:python
    ```

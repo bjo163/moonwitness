@@ -134,7 +134,7 @@ Every package directory MUST contain an architectural `README.md` with:
 ---
 
 ### 10. 🔄 Automated Registration & Monorepo Discovery
-- Every new package must register seamlessly in Turborepo (`pnpm-workspace.yaml`), passing:
-  1. `pnpm audit:rules` (0 violations)
-  2. `pnpm typecheck` (0 errors)
-  3. `pnpm test` (100% green)
+- Every new package must register seamlessly in Turborepo (the `workspaces` field in `package.json`), passing:
+  1. `bun run audit:rules` (0 violations)
+  2. `bun run typecheck` (0 errors)
+  3. `bun run test` (100% green)

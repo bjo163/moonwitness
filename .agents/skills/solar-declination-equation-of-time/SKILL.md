@@ -47,5 +47,5 @@ $$\begin{aligned}
 
 ## Verification Command
 ```bash
-pnpm --filter=@moon/compute exec tsx -e 'import { getSunPosition } from "./src/sun-position"; console.log(getSunPosition({ latitude: -6.2, longitude: 106.8 }))'
+bunx --filter @moon/compute tsx -e 'import { getSunPosition } from "./src/sun-position"; console.log(getSunPosition({ latitude: -6.2, longitude: 106.8 }))'
 ```

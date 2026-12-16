@@ -40,15 +40,15 @@ Run these commands to verify repository topology and governance integrity:
 
 ```bash
 # Verify monorepo package impact and graph topology
-pnpm repo:map
-pnpm repo:impact
+bun run repo:map
+bun run repo:impact
 
 # Verify governance registries schema, dependencies, and reference integrity
-pnpm governance:validate
+bun run governance:validate
 
 # Inspect workflow policies and testability boundaries
-pnpm workflow:check
-pnpm testability:check
+bun run workflow:check
+bun run testability:check
 
 # Run full constitutional rules auditor across all 34 workspace packages
 node scripts/audit-rules.mjs

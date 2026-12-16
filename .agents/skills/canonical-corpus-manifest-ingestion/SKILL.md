@@ -43,7 +43,7 @@ export async function verifyArtifactChecksum(filePath: string, expectedSha256: s
 
 ```bash
 # Sync corpus manifests
-pnpm corpus:sync
+bun run corpus:sync
 
 # Run canonical importer tests
 vitest run packages/moon-witness/tests/canonical-corpus-importer.odoo.test.ts

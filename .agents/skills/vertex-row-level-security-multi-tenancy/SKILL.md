@@ -46,5 +46,5 @@ When evaluating `search()` or `searchRead()`, `rbac-evaluator.ts` checks access 
 
 ## Verification Command
 ```bash
-pnpm --filter=@moon/orm exec tsx -e 'import { checkAccessRights } from "./src/security"; console.log("RLS Evaluator Loaded")'
+bunx --filter @moon/orm tsx -e 'import { checkAccessRights } from "./src/security"; console.log("RLS Evaluator Loaded")'
 ```

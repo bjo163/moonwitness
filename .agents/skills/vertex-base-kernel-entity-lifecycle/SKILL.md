@@ -63,5 +63,5 @@ $$\text{WHERE } \text{deleted\_at IS NULL}$$
 
 ## Verification Command
 ```bash
-pnpm --filter=@moon/orm test
+bun run --filter @moon/orm test
 ```

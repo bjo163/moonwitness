@@ -37,16 +37,16 @@ Governs repository-wide static and runtime verification across the 6 constitutio
 node scripts/audit-rules.mjs
 
 # Umbrella full validation and runtime evidence generation
-pnpm audit:umbrella:validate
+bun run audit:umbrella:validate
 
 # Verify foundation readiness before PR merge
-pnpm verify:foundation
+bun run verify:foundation
 
 # Run comprehensive CI audit pipeline
-pnpm audit:ci
+bun run audit:ci
 
 # Generate runtime evidence report
-pnpm runtime:evidence
+bun run runtime:evidence
 ```
 
 ## Failure Triage Guide

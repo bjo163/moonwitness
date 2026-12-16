@@ -31,5 +31,5 @@ $$\Delta_{\text{pace}}(t) = H_{\text{actual}}(t) - H_{\text{ideal}}(t)$$
 
 ## Verification Command
 ```bash
-pnpm --filter=@moon/project test
+bun run --filter @moon/project test
 ```

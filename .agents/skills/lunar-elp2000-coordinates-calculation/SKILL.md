@@ -49,5 +49,5 @@ Where:
 pytest services/celestial-engine/tests/test_ephemeris.py -k "lunar" -v
 
 # Verify isomorphic TypeScript lunar compute
-pnpm --filter=@moon/compute test
+bun run --filter @moon/compute test
 ```

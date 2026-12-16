@@ -11,13 +11,13 @@
  *   6. Health-check verification
  *
  * Usage:
- *   pnpm deploy:docker                    # Full deployment
- *   pnpm deploy:docker -- --build-only    # Build images only
- *   pnpm deploy:docker -- --no-migrate    # Skip database migration
- *   pnpm deploy:docker -- --restart       # Restart without rebuilding
- *   pnpm deploy:docker -- --down          # Tear down all services
- *   pnpm deploy:docker -- --status        # Show service status
- *   pnpm deploy:docker -- --logs [svc]    # Tail logs
+ *   bun run deploy:docker                    # Full deployment
+ *   bun run deploy:docker -- --build-only    # Build images only
+ *   bun run deploy:docker -- --no-migrate    # Skip database migration
+ *   bun run deploy:docker -- --restart       # Restart without rebuilding
+ *   bun run deploy:docker -- --down          # Tear down all services
+ *   bun run deploy:docker -- --status        # Show service status
+ *   bun run deploy:docker -- --logs [svc]    # Tail logs
  */
 
 import { execSync, spawnSync } from 'node:child_process';
@@ -274,11 +274,11 @@ function startInfra() {
 function runMigrations() {
   info('Running database migrations...');
   try {
-    dc('run --rm api pnpm --filter=api db:install');
+    dc('run --rm api bun run --filter api db:install');
     success('Database migrations completed.');
   } catch (e) {
     fail('Database migration failed.');
-    info('Check the API logs: pnpm deploy:docker -- --logs api');
+    info('Check the API logs: bun run deploy:docker -- --logs api');
     throw e;
   }
 }
@@ -334,7 +334,7 @@ async function verifyHealth() {
 
   if (unhealthy.length > 0) {
     warn(`Unhealthy services: ${unhealthy.join(', ')}`);
-    info('Check logs with: pnpm deploy:docker -- --logs <service>');
+    info('Check logs with: bun run deploy:docker -- --logs <service>');
   } else {
     success('All services are healthy and responding.');
   }
@@ -386,7 +386,7 @@ function buildOnly() {
   checkEnvFile();
   checkComposeConfig();
   buildImages();
-  success('Build completed. Run `pnpm deploy:docker` for full deployment.');
+  success('Build completed. Run `bun run deploy:docker` for full deployment.');
 }
 
 function restart() {

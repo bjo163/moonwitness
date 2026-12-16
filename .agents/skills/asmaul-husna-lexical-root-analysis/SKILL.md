@@ -43,5 +43,5 @@ interface DivineNameRecord {
 
 ## Verification Command
 ```bash
-pnpm --filter=@moon/witness test
+bun run --filter @moon/witness test
 ```

@@ -43,8 +43,8 @@ The algorithm in `packages/moon-compute/src/hilal.ts` accepts:
 
 ```bash
 # Run unit tests for Hilal calculations
-pnpm test packages/moon-compute/tests/hilal.test.ts
+bun run test packages/moon-compute/tests/hilal.test.ts
 
 # Test specific visibility parameters
-pnpm --filter=@moon/compute exec tsx -e 'import { calculateHilalVisibility } from "./src/hilal"; console.log(calculateHilalVisibility({ lat: -6.1754, lon: 106.8272, date: new Date() }))'
+bunx --filter @moon/compute tsx -e 'import { calculateHilalVisibility } from "./src/hilal"; console.log(calculateHilalVisibility({ lat: -6.1754, lon: 106.8272, date: new Date() }))'
 ```

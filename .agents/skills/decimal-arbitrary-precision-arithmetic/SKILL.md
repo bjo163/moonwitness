@@ -49,5 +49,5 @@ if (total.greaterThan('1000.00')) {
 
 ## Verification Command
 ```bash
-pnpm --filter=@moon/orm exec tsx -e 'import { Decimal } from "./src/decimal"; const a = new Decimal("0.1").add("0.2"); console.log("0.1 + 0.2 =", a.toString(), "| Strict Equality:", a.equals("0.3"))'
+bunx --filter @moon/orm tsx -e 'import { Decimal } from "./src/decimal"; const a = new Decimal("0.1").add("0.2"); console.log("0.1 + 0.2 =", a.toString(), "| Strict Equality:", a.equals("0.3"))'
 ```

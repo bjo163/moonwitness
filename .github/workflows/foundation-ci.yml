@@ -32,28 +32,30 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: pnpm/action-setup@f520eceda224fe1a4aed5a2a27a194379a409996 # v6
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
-          version: 10.33.4
+          bun-version: 1.4.5
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '22'
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+          cache: bun
+      - run: bun install --frozen-lockfile
       - name: Constitutional & Enterprise UI Audit
-        run: pnpm audit:rules
+        run: bun run audit:rules
       - name: Critical package testability policy
-        run: pnpm testability:check
+        run: bun run testability:check
       - name: Workflow reproducibility policy
-        run: pnpm workflow:check
+        run: bun run workflow:check
       - name: Governance registry validation
-        run: pnpm governance:validate
+        run: bun run governance:validate
       - name: Prompt packet validation
-        run: pnpm prompt:validate
+        run: bun run prompt:validate
+      - name: Development plan validation
+        run: bun run prompt:validate:dev
       - name: Universal Contract Drift Verification
-        run: pnpm contracts:verify
+        run: bun run contracts:verify
       - name: UMBRELLA v6 Contract Validation
-        run: pnpm audit:umbrella:validate
+        run: bun run audit:umbrella:validate
 
   lint:
     name: Lint
@@ -63,15 +65,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: pnpm/action-setup@f520eceda224fe1a4aed5a2a27a194379a409996 # v6
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
-          version: 10.33.4
+          bun-version: 1.4.5
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '22'
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
+          cache: bun
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
 
   typecheck:
     name: Typecheck
@@ -81,17 +83,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: pnpm/action-setup@f520eceda224fe1a4aed5a2a27a194379a409996 # v6
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
-          version: 10.33.4
+          bun-version: 1.4.5
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '22'
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+          cache: bun
+      - run: bun install --frozen-lockfile
       - name: Build Moon packages for type resolution
-        run: pnpm --filter "@moon/*" build
-      - run: pnpm typecheck
+        run: bun run --filter "@moon/*" build
+      - run: bun run typecheck
 
   test:
     name: Test
@@ -101,17 +103,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: pnpm/action-setup@f520eceda224fe1a4aed5a2a27a194379a409996 # v6
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
-          version: 10.33.4
+          bun-version: 1.4.5
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '22'
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+          cache: bun
+      - run: bun install --frozen-lockfile
       - name: Build Moon packages for test resolution
-        run: pnpm --filter "@moon/*" build
-      - run: pnpm test
+        run: bun run --filter "@moon/*" build
+      - run: bun run test
 
   build:
     name: Build
@@ -121,15 +123,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: pnpm/action-setup@f520eceda224fe1a4aed5a2a27a194379a409996 # v6
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
-          version: 10.33.4
+          bun-version: 1.4.5
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '22'
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build
+          cache: bun
+      - run: bun install --frozen-lockfile
+      - run: bun run build
 
   report:
     name: Report

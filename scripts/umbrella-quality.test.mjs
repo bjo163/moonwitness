@@ -23,7 +23,7 @@ function fixture() {
   for (const file of qualityConfig.required_programmatic_files) {
     const full = path.join(dir, file); fs.mkdirSync(path.dirname(full), { recursive: true }); fs.writeFileSync(full, file.includes("umbrella-audit-core") ? "report_fingerprint" : "x")
   }
-  fs.writeFileSync(path.join(dir, ".github/workflows/foundation-ci.yml"), `uses: actions/checkout@v4\nuses: actions/setup-node@v4\nuses: actions/github-script@v7\nnode-version: '22'\nrun: pnpm install --frozen-lockfile\nrun: pnpm audit:rules\nname: UMBRELLA v6 Evidence\nrun: pnpm test\nrun: pnpm typecheck\nrun: pnpm build\ngetBranch\nci-evidence.json`)
+  fs.writeFileSync(path.join(dir, ".github/workflows/foundation-ci.yml"), `uses: actions/checkout@v4\nuses: actions/setup-node@v4\nuses: actions/github-script@v7\nnode-version: '22'\nrun: bun install --frozen-lockfile\nrun: bun run audit:rules\nname: UMBRELLA v6 Evidence\nrun: bun run test\nrun: bun run typecheck\nrun: bun run build\ngetBranch\nci-evidence.json`)
   fs.writeFileSync(path.join(dir, ".github/workflows/witness-postgres-certification.yml"), "db:install db:verify backup restore /health/ready")
   return dir
 }

@@ -35,7 +35,7 @@ The repository partitions packages into two mutually exclusive namespaces:
 4. **Zero Circular Imports**: Cyclic dependencies between packages result in immediate build failures.
 
 ## Canonical Source Files
-- `pnpm-workspace.yaml`
+- `package.json` (workspace declaration)
 - `tools/validate-governance.mjs`
 - `scripts/audit-rules.mjs`
 

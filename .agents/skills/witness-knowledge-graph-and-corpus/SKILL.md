@@ -52,13 +52,13 @@ MoonWitness Unified API & RAG Embeddings
 
 ```bash
 # Sync canonical corpus artifacts into the local workspace
-pnpm corpus:sync
+bun run corpus:sync
 
 # Run complete knowledge graph certification test suite
-pnpm certify:knowledge
+bun run certify:knowledge
 
 # Verify canonical ingestion tests
-pnpm test packages/moon-witness/tests/knowledge-certification.test.ts
+bun run test packages/moon-witness/tests/knowledge-certification.test.ts
 ```
 
 ## Invariant Rules

@@ -30,5 +30,5 @@ $$\Delta_{\text{FX}} = \text{Foreign Balance} \times (R_{\text{closing}} - R_{\t
 
 ## Verification Command
 ```bash
-pnpm --filter=@moon/account test
+bun run --filter @moon/account test
 ```

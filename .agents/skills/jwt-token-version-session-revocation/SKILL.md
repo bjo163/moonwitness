@@ -51,5 +51,5 @@ On every authenticated request:
 
 ## Verification Command
 ```bash
-pnpm --filter=@moon/server test
+bun run --filter @moon/server test
 ```

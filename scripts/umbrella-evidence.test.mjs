@@ -21,7 +21,7 @@ function fixtureRoot() {
   fs.writeFileSync(path.join(root, "turbo.json"), "{}")
   fs.writeFileSync(path.join(root, "Dockerfile"), "FROM node:22\n")
   fs.writeFileSync(path.join(root, "apps", "api", "Dockerfile"), "FROM node:22\n")
-  fs.writeFileSync(path.join(root, ".github", "workflows", "foundation-ci.yml"), "name: Build\nrun: pnpm build\nname: Test\nrun: pnpm test\n")
+  fs.writeFileSync(path.join(root, ".github", "workflows", "foundation-ci.yml"), "name: Build\nrun: bun run build\nname: Test\nrun: bun run test\n")
   fs.writeFileSync(path.join(root, "docker-compose.yml"), [
     "DATABASE_URL: ${DATABASE_URL:?DATABASE_URL must be set}",
     "POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}",

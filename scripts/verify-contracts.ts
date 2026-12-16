@@ -19,7 +19,7 @@ const targetFile = path.join(rootDir, 'contracts', 'openapi', 'openapi.json')
 
 if (!fs.existsSync(targetFile)) {
   console.error(`❌ Contract file missing: ${path.relative(rootDir, targetFile)}`)
-  console.error(`Run 'pnpm contracts:export' to generate the initial contract artifact.`)
+  console.error(`Run 'bun run contracts:export' to generate the initial contract artifact.`)
   process.exit(1)
 }
 
@@ -34,7 +34,7 @@ const normExpected = expectedContent.replace(/\r\n/g, '\n')
 if (normSaved !== normExpected) {
   console.error(`\n❌ CONTRACT DRIFT DETECTED!`)
   console.error(`contracts/openapi/openapi.json does not match the canonical protocol registry.`)
-  console.error(`Run 'pnpm contracts:export' to synchronize the universal contract with code.\n`)
+  console.error(`Run 'bun run contracts:export' to synchronize the universal contract with code.\n`)
   process.exit(1)
 }
 

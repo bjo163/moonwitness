@@ -1,0 +1,6 @@
+#!/bin/sh
+# Pre-push gate.
+#
+# Runs the heavier graph-level checks against the changed files. These are the
+# checks that need the whole workspace, so they are too slow for commit time.
+exec node "$(git rev-parse --show-toplevel)/cli/dev/hooks/run.mjs" pre-push

@@ -72,7 +72,7 @@ console.log(`Postgres URL: ${pgUrl.replace(/:[^:@]*@/, ":***@")}`)
 
 if (!existsSync(sqlitePath)) {
   console.error(`\n[!] Error: SQLite database not found at ${sqlitePath}`)
-  console.error("    Start the dev server first or run 'pnpm dev:api' to generate it.")
+  console.error("    Start the dev server first or run 'bun run dev:api' to generate it.")
   process.exit(1)
 }
 

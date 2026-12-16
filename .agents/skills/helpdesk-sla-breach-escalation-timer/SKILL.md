@@ -33,5 +33,5 @@ Given target SLA duration $T_{\text{target}}$:
 
 ## Verification Command
 ```bash
-pnpm --filter=@moon/helpdesk test
+bun run --filter @moon/helpdesk test
 ```

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Commit message gate.
+#
+# Validates the message against the conventional commit format documented in
+# DEVELOPMENT.md.
+exec node "$(git rev-parse --show-toplevel)/cli/dev/hooks/run.mjs" commit-msg "$1"

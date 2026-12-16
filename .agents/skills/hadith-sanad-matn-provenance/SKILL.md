@@ -57,5 +57,5 @@ Where $V$ represents transmitters (rawi) and directed edges $E = (u, v)$ represe
 
 ## Verification Command
 ```bash
-pnpm --filter=@moon/witness test
+bun run --filter @moon/witness test
 ```

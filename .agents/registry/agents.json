@@ -9,12 +9,40 @@
       "owner": "repository-maintainers",
       "scope": "repository",
       "responsibility": "Audit repository governance, validation, and automation contracts.",
-      "skills": ["skill.repository.discovery", "skill.governance.validation", "skill.repository.governance", "skill.audit.umbrella"],
-      "rules": ["rule.governance.atomicity", "rule.governance.least-privilege", "rule.architecture.genesis-contract"],
-      "tools": ["repo:map", "repo:impact", "audit:umbrella:validate"],
-      "verification": ["registry-schema", "reference-integrity"],
-      "stop_conditions": ["missing-input", "conflicting-rule", "validation-failure", "destructive-action"],
-      "permissions": {"read": true, "write": false, "execute": true, "network": false, "delete": false, "deploy": false}
+      "skills": [
+        "skill.repository.discovery",
+        "skill.governance.validation",
+        "skill.repository.governance",
+        "skill.audit.umbrella"
+      ],
+      "rules": [
+        "rule.governance.atomicity",
+        "rule.governance.least-privilege",
+        "rule.architecture.genesis-contract"
+      ],
+      "tools": [
+        "repo:map",
+        "repo:impact",
+        "audit:umbrella:validate"
+      ],
+      "verification": [
+        "registry-schema",
+        "reference-integrity"
+      ],
+      "stop_conditions": [
+        "missing-input",
+        "conflicting-rule",
+        "validation-failure",
+        "destructive-action"
+      ],
+      "permissions": {
+        "read": true,
+        "write": false,
+        "execute": true,
+        "network": false,
+        "delete": false,
+        "deploy": false
+      }
     },
     {
       "id": "agent.governance.validate",
@@ -23,12 +51,34 @@
       "owner": "repository-maintainers",
       "scope": "repository",
       "responsibility": "Validate governance registries and cross-entity references.",
-      "skills": ["skill.governance.validation"],
-      "rules": ["rule.governance.atomicity", "rule.governance.source-of-truth"],
-      "tools": ["governance:validate"],
-      "verification": ["registry-schema", "reference-integrity", "dependency-cycle-check"],
-      "stop_conditions": ["malformed-registry", "broken-reference", "dependency-cycle"],
-      "permissions": {"read": true, "write": false, "execute": true, "network": false, "delete": false, "deploy": false}
+      "skills": [
+        "skill.governance.validation"
+      ],
+      "rules": [
+        "rule.governance.atomicity",
+        "rule.governance.source-of-truth"
+      ],
+      "tools": [
+        "governance:validate"
+      ],
+      "verification": [
+        "registry-schema",
+        "reference-integrity",
+        "dependency-cycle-check"
+      ],
+      "stop_conditions": [
+        "malformed-registry",
+        "broken-reference",
+        "dependency-cycle"
+      ],
+      "permissions": {
+        "read": true,
+        "write": false,
+        "execute": true,
+        "network": false,
+        "delete": false,
+        "deploy": false
+      }
     },
     {
       "id": "agent.architecture.polyglot-cleaner",
@@ -44,11 +94,32 @@
         "skill.architecture.namespaces",
         "skill.architecture.decomposition"
       ],
-      "rules": ["rule.governance.atomicity", "rule.architecture.genesis-contract"],
-      "tools": ["repo:map", "repo:impact", "audit:umbrella:validate"],
-      "verification": ["registry-schema", "reference-integrity"],
-      "stop_conditions": ["missing-canonical-target", "ambiguous-ownership", "unverified-dependency"],
-      "permissions": {"read": true, "write": false, "execute": true, "network": false, "delete": false, "deploy": false}
+      "rules": [
+        "rule.governance.atomicity",
+        "rule.architecture.genesis-contract"
+      ],
+      "tools": [
+        "repo:map",
+        "repo:impact",
+        "audit:umbrella:validate"
+      ],
+      "verification": [
+        "registry-schema",
+        "reference-integrity"
+      ],
+      "stop_conditions": [
+        "missing-canonical-target",
+        "ambiguous-ownership",
+        "unverified-dependency"
+      ],
+      "permissions": {
+        "read": true,
+        "write": false,
+        "execute": true,
+        "network": false,
+        "delete": false,
+        "deploy": false
+      }
     },
     {
       "id": "agent.design-system.specialist",
@@ -63,11 +134,28 @@
         "skill.design-system.typography",
         "skill.design-system.accessibility"
       ],
-      "rules": ["rule.design-system.semantic-tokens"],
-      "tools": ["audit:rules"],
-      "verification": ["registry-schema"],
-      "stop_conditions": ["raw-hex-detected", "banned-token-used", "broken-theme-contrast"],
-      "permissions": {"read": true, "write": true, "execute": true, "network": false, "delete": false, "deploy": false}
+      "rules": [
+        "rule.design-system.semantic-tokens"
+      ],
+      "tools": [
+        "audit:rules"
+      ],
+      "verification": [
+        "registry-schema"
+      ],
+      "stop_conditions": [
+        "raw-hex-detected",
+        "banned-token-used",
+        "broken-theme-contrast"
+      ],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "execute": true,
+        "network": false,
+        "delete": false,
+        "deploy": false
+      }
     },
     {
       "id": "agent.protocol.integrator",
@@ -76,12 +164,33 @@
       "owner": "repository-maintainers",
       "scope": "protocol",
       "responsibility": "Maintain canonical API contracts, RPC procedures, and cross-boundary schemas via @moon/protocol.",
-      "skills": ["skill.protocol.contracts"],
-      "rules": ["rule.protocol.single-source"],
-      "tools": ["contracts:verify", "contracts:export", "contracts:generate:python"],
-      "verification": ["registry-schema"],
-      "stop_conditions": ["contract-drift", "schema-inconsistency", "duplicate-interface"],
-      "permissions": {"read": true, "write": true, "execute": true, "network": false, "delete": false, "deploy": false}
+      "skills": [
+        "skill.protocol.contracts"
+      ],
+      "rules": [
+        "rule.protocol.single-source"
+      ],
+      "tools": [
+        "contracts:verify",
+        "contracts:export",
+        "contracts:generate:python"
+      ],
+      "verification": [
+        "registry-schema"
+      ],
+      "stop_conditions": [
+        "contract-drift",
+        "schema-inconsistency",
+        "duplicate-interface"
+      ],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "execute": true,
+        "network": false,
+        "delete": false,
+        "deploy": false
+      }
     },
     {
       "id": "agent.celestial.compute",
@@ -101,11 +210,28 @@
         "skill.compute.parallax",
         "skill.compute.solar"
       ],
-      "rules": ["rule.compute.pure-isomorphism"],
-      "tools": ["test"],
-      "verification": ["registry-schema"],
-      "stop_conditions": ["io-detected-in-pure-compute", "polar-nan-error", "non-deterministic-calculation"],
-      "permissions": {"read": true, "write": true, "execute": true, "network": false, "delete": false, "deploy": false}
+      "rules": [
+        "rule.compute.pure-isomorphism"
+      ],
+      "tools": [
+        "test"
+      ],
+      "verification": [
+        "registry-schema"
+      ],
+      "stop_conditions": [
+        "io-detected-in-pure-compute",
+        "polar-nan-error",
+        "non-deterministic-calculation"
+      ],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "execute": true,
+        "network": false,
+        "delete": false,
+        "deploy": false
+      }
     },
     {
       "id": "agent.witness.knowledge-curator",
@@ -123,11 +249,29 @@
         "skill.witness.rag",
         "skill.witness.cross-ref"
       ],
-      "rules": ["rule.corpus.provenance-preservation"],
-      "tools": ["corpus:sync", "certify:knowledge"],
-      "verification": ["registry-schema"],
-      "stop_conditions": ["corrupted-provenance", "checksum-mismatch", "ai-overwrite-canonical-text"],
-      "permissions": {"read": true, "write": true, "execute": true, "network": false, "delete": false, "deploy": false}
+      "rules": [
+        "rule.corpus.provenance-preservation"
+      ],
+      "tools": [
+        "corpus:sync",
+        "certify:knowledge"
+      ],
+      "verification": [
+        "registry-schema"
+      ],
+      "stop_conditions": [
+        "corrupted-provenance",
+        "checksum-mismatch",
+        "ai-overwrite-canonical-text"
+      ],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "execute": true,
+        "network": false,
+        "delete": false,
+        "deploy": false
+      }
     },
     {
       "id": "agent.mizan.theological-reviewer",
@@ -136,12 +280,31 @@
       "owner": "repository-maintainers",
       "scope": "mizan",
       "responsibility": "Execute deterministic Revelation-Mizan multi-criteria scoring, balance evaluations, and review workflows.",
-      "skills": ["skill.mizan.assessment", "skill.mizan.weighting"],
-      "rules": ["rule.governance.atomicity"],
-      "tools": ["test"],
-      "verification": ["registry-schema"],
-      "stop_conditions": ["unversioned-profile-mutation", "undocumented-line-scoring"],
-      "permissions": {"read": true, "write": true, "execute": true, "network": false, "delete": false, "deploy": false}
+      "skills": [
+        "skill.mizan.assessment",
+        "skill.mizan.weighting"
+      ],
+      "rules": [
+        "rule.governance.atomicity"
+      ],
+      "tools": [
+        "test"
+      ],
+      "verification": [
+        "registry-schema"
+      ],
+      "stop_conditions": [
+        "unversioned-profile-mutation",
+        "undocumented-line-scoring"
+      ],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "execute": true,
+        "network": false,
+        "delete": false,
+        "deploy": false
+      }
     },
     {
       "id": "agent.observatory.counter-mythos",
@@ -156,11 +319,27 @@
         "skill.myth.debunking",
         "skill.myth.crawler"
       ],
-      "rules": ["rule.governance.atomicity"],
-      "tools": ["test"],
-      "verification": ["registry-schema"],
-      "stop_conditions": ["focal-depth-misclassification", "spurious-causality-approval"],
-      "permissions": {"read": true, "write": true, "execute": true, "network": true, "delete": false, "deploy": false}
+      "rules": [
+        "rule.governance.atomicity"
+      ],
+      "tools": [
+        "test"
+      ],
+      "verification": [
+        "registry-schema"
+      ],
+      "stop_conditions": [
+        "focal-depth-misclassification",
+        "spurious-causality-approval"
+      ],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "execute": true,
+        "network": true,
+        "delete": false,
+        "deploy": false
+      }
     },
     {
       "id": "agent.database.vertex-architect",
@@ -176,11 +355,29 @@
         "skill.orm.transaction",
         "skill.orm.decimal"
       ],
-      "rules": ["rule.orm.transactional-atomicity"],
-      "tools": ["db:sync-status", "db:sync-up"],
-      "verification": ["registry-schema"],
-      "stop_conditions": ["raw-sql-injection-risk", "unmanaged-transaction-mutation", "missing-rls-context"],
-      "permissions": {"read": true, "write": true, "execute": true, "network": false, "delete": false, "deploy": false}
+      "rules": [
+        "rule.orm.transactional-atomicity"
+      ],
+      "tools": [
+        "db:sync-status",
+        "db:sync-up"
+      ],
+      "verification": [
+        "registry-schema"
+      ],
+      "stop_conditions": [
+        "raw-sql-injection-risk",
+        "unmanaged-transaction-mutation",
+        "missing-rls-context"
+      ],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "execute": true,
+        "network": false,
+        "delete": false,
+        "deploy": false
+      }
     },
     {
       "id": "agent.server.runtime-engineer",
@@ -196,11 +393,29 @@
         "skill.server.revocation",
         "skill.protocol.contracts"
       ],
-      "rules": ["rule.server.declarative-routing"],
-      "tools": ["dev:api", "test"],
-      "verification": ["registry-schema"],
-      "stop_conditions": ["unvalidated-route-schema", "leaking-sse-stream", "plaintext-secret-read"],
-      "permissions": {"read": true, "write": true, "execute": true, "network": false, "delete": false, "deploy": false}
+      "rules": [
+        "rule.server.declarative-routing"
+      ],
+      "tools": [
+        "dev:api",
+        "test"
+      ],
+      "verification": [
+        "registry-schema"
+      ],
+      "stop_conditions": [
+        "unvalidated-route-schema",
+        "leaking-sse-stream",
+        "plaintext-secret-read"
+      ],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "execute": true,
+        "network": false,
+        "delete": false,
+        "deploy": false
+      }
     },
     {
       "id": "agent.odoo.ecosystem-engineer",
@@ -217,11 +432,28 @@
         "skill.odoo.jsonrpc",
         "skill.odoo.icons"
       ],
-      "rules": ["rule.governance.atomicity"],
-      "tools": ["test"],
-      "verification": ["registry-schema"],
-      "stop_conditions": ["inconsistent-orm-field-type", "missing-manifest-dependency", "container-failure"],
-      "permissions": {"read": true, "write": true, "execute": true, "network": true, "delete": false, "deploy": false}
+      "rules": [
+        "rule.governance.atomicity"
+      ],
+      "tools": [
+        "test"
+      ],
+      "verification": [
+        "registry-schema"
+      ],
+      "stop_conditions": [
+        "inconsistent-orm-field-type",
+        "missing-manifest-dependency",
+        "container-failure"
+      ],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "execute": true,
+        "network": true,
+        "delete": false,
+        "deploy": false
+      }
     },
     {
       "id": "agent.operations.matrix-specialist",
@@ -242,11 +474,28 @@
         "skill.helpdesk.sla",
         "skill.design-system.governance"
       ],
-      "rules": ["rule.governance.atomicity"],
-      "tools": ["test", "lint"],
-      "verification": ["registry-schema"],
-      "stop_conditions": ["ad-hoc-table-duplication", "unformatted-currency-amount"],
-      "permissions": {"read": true, "write": true, "execute": true, "network": false, "delete": false, "deploy": false}
+      "rules": [
+        "rule.governance.atomicity"
+      ],
+      "tools": [
+        "test",
+        "lint"
+      ],
+      "verification": [
+        "registry-schema"
+      ],
+      "stop_conditions": [
+        "ad-hoc-table-duplication",
+        "unformatted-currency-amount"
+      ],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "execute": true,
+        "network": false,
+        "delete": false,
+        "deploy": false
+      }
     },
     {
       "id": "agent.package.distribution-specialist",
@@ -255,12 +504,117 @@
       "owner": "repository-maintainers",
       "scope": "distribution",
       "responsibility": "Promote and synchronize standalone boundary packages into dedicated GitLab group repositories.",
-      "skills": ["skill.package.promotion", "skill.repository.governance"],
-      "rules": ["rule.architecture.genesis-contract"],
-      "tools": ["release:check", "release:verify"],
-      "verification": ["registry-schema"],
-      "stop_conditions": ["dirty-working-tree", "unpinned-lockfile", "failed-local-validation-gate"],
-      "permissions": {"read": true, "write": true, "execute": true, "network": true, "delete": false, "deploy": false}
+      "skills": [
+        "skill.package.promotion",
+        "skill.repository.governance"
+      ],
+      "rules": [
+        "rule.architecture.genesis-contract"
+      ],
+      "tools": [
+        "release:check",
+        "release:verify"
+      ],
+      "verification": [
+        "registry-schema"
+      ],
+      "stop_conditions": [
+        "dirty-working-tree",
+        "unpinned-lockfile",
+        "failed-local-validation-gate"
+      ],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "execute": true,
+        "network": true,
+        "delete": false,
+        "deploy": false
+      }
+    },
+    {
+      "id": "agent.development.orchestrator",
+      "version": "1.0.0",
+      "status": "active",
+      "owner": "repository-maintainers",
+      "scope": "repository",
+      "responsibility": "Operate the dev-time plan and task lifecycle, select ready work, close tasks against verified evidence, and publish a bounded session briefing.",
+      "skills": [
+        "skill.development.task-lifecycle",
+        "skill.repository.evolution",
+        "skill.repository.discovery",
+        "skill.governance.validation"
+      ],
+      "rules": [
+        "rule.governance.atomicity",
+        "rule.governance.source-of-truth"
+      ],
+      "tools": [
+        "prompt:validate",
+        "prompt:validate:dev",
+        "governance:validate"
+      ],
+      "verification": [
+        "registry-schema",
+        "reference-integrity"
+      ],
+      "stop_conditions": [
+        "invalid-packet-contract",
+        "broken-task-dependency",
+        "failed-validation-evidence",
+        "stale-plan"
+      ],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "execute": true,
+        "network": false,
+        "delete": false,
+        "deploy": false
+      }
+    },
+    {
+      "id": "agent.observatory.fleet",
+      "version": "1.0.0",
+      "status": "active",
+      "owner": "repository-maintainers",
+      "scope": "observatory",
+      "responsibility": "Observe the local AI coding-agent fleet across every installed harness and publish a read-only live view of sessions, lineage, models, and governance coverage.",
+      "skills": [
+        "skill.observatory.fleet",
+        "skill.repository.discovery",
+        "skill.governance.validation"
+      ],
+      "rules": [
+        "rule.governance.atomicity",
+        "rule.governance.least-privilege",
+        "rule.governance.source-of-truth",
+        "rule.protocol.single-source"
+      ],
+      "tools": [
+        "fleet:dev",
+        "fleet:build",
+        "fleet:test"
+      ],
+      "verification": [
+        "registry-schema",
+        "reference-integrity"
+      ],
+      "stop_conditions": [
+        "missing-input",
+        "conflicting-rule",
+        "validation-failure",
+        "destructive-action",
+        "harness-store-unreadable"
+      ],
+      "permissions": {
+        "read": true,
+        "write": false,
+        "execute": true,
+        "network": false,
+        "delete": false,
+        "deploy": false
+      }
     }
   ]
 }

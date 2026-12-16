@@ -49,5 +49,5 @@ Given Earth heliocentric coordinates $(X_0, Y_0, Z_0)$ and Planet heliocentric c
 pytest services/celestial-engine/tests/test_ephemeris.py -v
 
 # Isomorphic execution check
-pnpm --filter=@moon/compute test
+bun run --filter @moon/compute test
 ```

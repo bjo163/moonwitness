@@ -44,5 +44,5 @@ Direct dependency cycles (e.g. A depends on B, B depends on A) are rejected with
 
 ## Verification Command
 ```bash
-pnpm --filter=@moon/project test
+bun run --filter @moon/project test
 ```
