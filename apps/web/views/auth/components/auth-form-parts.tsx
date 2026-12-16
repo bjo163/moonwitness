@@ -76,7 +76,8 @@ export function AuthField({
  * The footer of a form.
  *
  * The left side carries the way back, the right side carries the action
- * that moves the flow forward.
+ * that moves the flow forward. A step without a way back leaves the left
+ * side empty rather than rendering a control that goes nowhere.
  */
 export function AuthActions({
   onBack,
@@ -88,14 +89,14 @@ export function AuthActions({
 }: {
   onBack?: () => void
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
-  backLabel: string
+  backLabel?: string
   submitLabel: string
   busyLabel: string
   busy: boolean
 }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      {onBack ? (
+      {onBack && backLabel ? (
         <Button type="button" variant="ghost" size="xs" onClick={onBack}>
           {backLabel}
         </Button>
