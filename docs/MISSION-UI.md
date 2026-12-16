@@ -135,3 +135,56 @@ page, its hierarchy, its contrast, its responsiveness, and its focus in the
 browser against the blueprint.
 
 The canonical reference images live in `apps/web/public/blueprint/`.
+
+## Blueprint coverage
+
+The reference images live in `apps/web/public/blueprint/`. This table is the
+completion ledger: it names every reference and where it is served. A row
+marked as a gap is a screen that exists in the reference and not in the
+product yet.
+
+### Public surface
+
+| Reference | Served by | State |
+|---|---|---|
+| `00-DESIGN` | `packages/ui/src/styles/globals.css`, `mission-archetypes`, `mission-hud`, `mission-layout` | done |
+| `01-home` | `/` and `/home` | partial — the hero reads live state, the lower sections do not |
+| `02-section-knowledgeframework` | home section 03 | gap — static module cards |
+| `03-section-missioncontroloverview` | home section 07 | gap — literal counters |
+| `04-section-knowledge-modules` | home section 07 | gap — literal counters |
+| `05-section-missioncontrolobservatory` | home section 02 | done |
+| `06-section-history` | home section 04 | gap — literal history |
+| `07-section-astronomy` | home section 05 | gap — literal readings |
+| `08-section-scricupture` | home section 03 | gap — literal search results |
+| `09-section-analitics` | home section 06 | gap — literal progress |
+| `10-section-AIKHIDIR` | built, not routed | gap — the dashboard exists and no route reaches it |
+| `11-section` | home section 07 | gap — literal community numbers |
+| `12-section` | none | gap |
+| `13-section` | built, not routed | gap |
+| `14-section` | built, not routed | gap |
+| `15-section` | built, not routed | gap |
+| `16a-section` | none | gap |
+| `16b-section` | home section 10 | gap — literal task rows |
+| `18-section` | none | gap |
+| `19-section` | none | gap |
+| `20-section-footer` | home section 08 | gap — the reference landing is far richer |
+| `021-AUTHFLOW` | `/auth/login` | done |
+
+### Command centre
+
+| Reference | Served by | State |
+|---|---|---|
+| `ERP00-section` | `/dashboard` | partial — the layout differs from the reference |
+| `ERP01-section-myprofile` | `/profile` | partial — seven of eleven panels |
+| `ERP02-section` | none | gap |
+| `ERP03-section` | none | gap |
+| `ERP04-section` | `/auth/notifications` | partial — a list, not a master and detail |
+| `ERP05-section` | none | gap |
+| `ERP06-section` | none | gap |
+| `ERP07-section-dailytransmisition` | `/observatory/daily-transmission` | partial — a history list, not the mission terminal |
+| `ERP09-section-crud-users` | `/users` | partial — the table, not the full CRUD |
+| `console` | `/terminal` | partial — a terminal, not the developer centre |
+
+A screen counts as done when it is reachable from a route, reads its state
+from the domain, and carries the chrome the reference shows. A screen that
+renders a literal number is a gap, however close the layout looks.
